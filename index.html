@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Axiom Centre | Математикийн түвшин тогтоох үнэгүй тест</title>
+<meta name="description" content="Хүүхдийнхээ математикийн түвшинг 15–20 минутанд үнэгүй мэдээрэй. Бүртгэл, төлбөр шаардлагагүй.">
+<meta name="theme-color" content="#1b1b1b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Хүүхдийнхээ математикийн түвшинг үнэгүй шалгаарай | Axiom Centre">
+<meta property="og:description" content="15–20 минут, бүртгэлгүй, төлбөргүй. Түвшин болон тохирох ангийг энгийн хэлээр хэлж өгнө.">
+<meta property="og:image" content="assets/img/og.png">
+<link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>.js-only{display:none!important}</style></noscript>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Axiom Centre">AXIOM <span>CENTRE</span></a>
+  <span class="topbar-tag" id="topbarTag" lang="en">LEVEL CHECK</span>
+</header>
+
+<main id="main">
+
+<!-- ============ 1. LANDING (Mongolian, for the parent) ============ -->
+<section id="view-intro" class="view active" lang="mn" aria-labelledby="introTitle">
+  <div class="hero">
+    <img class="hero-waves" src="assets/img/waves.svg" alt="" width="1200" height="420">
+    <p class="eyebrow">AXIOM CENTRE <span aria-hidden="true">|</span> ТҮВШИН ТОГТООХ ТЕСТ</p>
+    <h1 id="introTitle">Хүүхдийнхээ <em>математикийн түвшинг</em> үнэгүй мэдээрэй</h1>
+    <p class="lead">15–20 минутын богино тест. Бүртгүүлэх, нэвтрэх, төлбөр төлөх шаардлагагүй. Дараа нь танай хүүхэд аль түвшинд байгааг, аль анги тохирохыг энгийн хэлээр хэлж өгнө.</p>
+    <button class="btn btn-primary btn-xl" id="startBtn" type="button">Тест эхлүүлэх</button>
+    <p class="hero-note">Утсан дээрээ шууд хийж болно. Хариулт автоматаар хадгалагдана.</p>
+  </div>
+
+  <ul class="trust" aria-label="Товч мэдээлэл">
+    <li><strong>Үнэгүй</strong><span>15–20 минут, бүртгэлгүй</span></li>
+    <li><strong>6–8 сурагч</strong><span>Жижиг бүлэг, биечлэн хичээллэнэ</span></li>
+    <li><strong>12-р сарын 21</strong><span>Хичээл эхлэх өдөр</span></li>
+  </ul>
+
+  <div class="panel">
+    <h2>Эцэг эхчүүдэд: хэрхэн явагдах вэ</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><strong>Хүүхэд 20 асуултад хариулна.</strong> Нэг дэлгэц дээр нэг асуулт. Мэдэхгүй бол “Мэдэхгүй” гэж алгасч болно.</div></li>
+      <li><span class="n">2</span><div><strong>Үр дүн шууд гарна.</strong> Түвшин, хүчтэй болон сул сэдвүүд, юуг түрүүлж давтахыг харуулна.</div></li>
+      <li><span class="n">3</span><div><strong>Дараагийн алхмаа сонгоно.</strong> Хүсвэл утасны дугаараа үлдээж бүрэн тайлан авна, эсвэл Messenger, утсаар шууд холбогдоно.</div></li>
+    </ol>
+    <h3>Анхаарах зүйл</h3>
+    <ul class="notes">
+      <li><strong>Тест англи хэл дээр.</strong> Cambridge A Level шалгалт англиар өгдөг тул асуулт болон үр дүн англиар байна.</li>
+      <li><strong>Хүүхэд өөрөө хийвэл үнэн зөв.</strong> Тайван орчинд, тооцоолуур болон цаас ашиглаж болно. Хэн нэгний тусламжгүй хийх нь хамгийн сайн.</li>
+      <li><strong>Энэ нь дүнгийн таамаг биш.</strong> 20 асуулт нь зөвхөн хаанаас эхлэхийг заасан чиг. Шалгалтын дүн амлахгүй.</li>
+      <li><strong>Нууцлал.</strong> Утасны дугаарыг зөвхөн үр дүнгээ илгээх, холбогдоход ашиглана. Хэнд ч зарахгүй, дамжуулахгүй. Хүссэн үедээ устгуулж болно.</li>
+    </ul>
+    <button class="btn btn-dark" id="startBtn2" type="button">Тест эхлүүлэх</button>
+  </div>
+</section>
+
+<!-- ============ 2. CHOOSE A TRACK ============ -->
+<section id="view-track" class="view" lang="en" aria-labelledby="trackTitle" hidden>
+  <div class="card">
+    <p class="kicker">Step 1 of 2</p>
+    <h2 id="trackTitle">Which course is this check for?</h2>
+    <div class="choice-list" role="radiogroup" aria-labelledby="trackTitle">
+      <button class="choice" data-track="asa" type="button" role="radio" aria-checked="false">
+        <strong>AS / A Level Maths</strong><span>Cambridge 9709 · Grades 10 to 12</span>
+      </button>
+      <button class="choice" data-track="csca" type="button" role="radio" aria-checked="false">
+        <strong>CSCA Maths</strong><span>Question set being finalised</span>
+      </button>
+      <button class="choice" data-track="unsure" type="button" role="radio" aria-checked="false">
+        <strong>Not sure yet</strong><span>You will get the AS / A Level set</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CSCA placeholder -->
+<section id="view-csca" class="view" lang="en" aria-labelledby="cscaTitle" hidden>
+  <div class="card">
+    <h2 id="cscaTitle">The CSCA Maths check is almost ready</h2>
+    <p>We are finalising and double-checking the CSCA question set so the result is fair. In the meantime, message or call us and a teacher will place your child in a CSCA group directly.</p>
+    <div class="cta-stack" data-cta></div>
+    <button class="btn btn-ghost" id="cscaBack" type="button">Back</button>
+  </div>
+</section>
+
+<!-- ============ 3. TWO QUICK QUESTIONS ============ -->
+<section id="view-about" class="view" lang="en" aria-labelledby="aboutTitle" hidden>
+  <form class="card" id="aboutForm" novalidate>
+    <p class="kicker">Step 2 of 2</p>
+    <h2 id="aboutTitle">Two quick questions</h2>
+    <fieldset>
+      <legend>Which school year is the student in?</legend>
+      <div class="chips" id="yearChips" role="radiogroup" aria-label="School year">
+        <button type="button" class="chip" data-year="Grade 9 or below" role="radio" aria-checked="false">Grade 9 or below</button>
+        <button type="button" class="chip" data-year="Grade 10" role="radio" aria-checked="false">Grade 10</button>
+        <button type="button" class="chip" data-year="Grade 11" role="radio" aria-checked="false">Grade 11</button>
+        <button type="button" class="chip" data-year="Grade 12" role="radio" aria-checked="false">Grade 12</button>
+        <button type="button" class="chip" data-year="Finished school" role="radio" aria-checked="false">Finished school</button>
+      </div>
+    </fieldset>
+    <label class="field" for="studentName">Student's first name <span class="opt">(optional)</span></label>
+    <input id="studentName" name="studentName" type="text" autocomplete="given-name" maxlength="40" placeholder="e.g. Temuulen">
+    <p class="hint">You will not be asked for any contact details before the test.</p>
+    <button class="btn btn-primary btn-xl" id="beginTest" type="submit" disabled>Begin the test</button>
+  </form>
+</section>
+
+<!-- ============ 4. THE TEST ============ -->
+<section id="view-test" class="view" lang="en" aria-labelledby="qHeading" hidden>
+  <div class="test-head">
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-label="Test progress" id="progress"><i id="progressBar"></i></div>
+    <div class="test-meta">
+      <span id="qCounter">Question 1 of 20</span>
+      <span id="timer" aria-live="off">00:00</span>
+    </div>
+  </div>
+  <div class="card q-card">
+    <p class="topic-chip" id="topicChip"></p>
+    <div id="transition" class="transition" role="status" hidden></div>
+    <h2 id="qHeading" class="visually-hidden">Question</h2>
+    <div class="stem" id="stem"></div>
+    <div id="answerArea"></div>
+    <p class="source" id="qSource"></p>
+  </div>
+  <div class="test-nav">
+    <button class="btn btn-ghost" id="prevBtn" type="button">Back</button>
+    <button class="btn btn-quiet" id="skipBtn" type="button">I'm not sure</button>
+    <button class="btn btn-primary" id="nextBtn" type="button" disabled>Next</button>
+  </div>
+  <p class="saved" id="savedNote">Answers are saved automatically. You can close this page and continue later. There is no time limit.</p>
+</section>
+
+<!-- ============ 5. RESULT ============ -->
+<section id="view-result" class="view" lang="en" aria-labelledby="resultTitle" hidden>
+  <div class="result-hero">
+    <img class="hero-waves" src="assets/img/waves.svg" alt="" width="1200" height="420">
+    <p class="eyebrow" id="resultFor">YOUR LEVEL CHECK</p>
+    <h2 id="resultTitle"></h2>
+    <p class="band-line" id="bandLine"></p>
+    <p class="lead" id="bandSentence"></p>
+  </div>
+
+  <div class="card">
+    <h3>Topic breakdown</h3>
+    <ul class="topics" id="topicList"></ul>
+    <p class="fine" id="legend">A topic is only rated when there are two or more questions on it.</p>
+  </div>
+
+  <div class="card parent-card" id="parentCard">
+    <h3>Get the full report</h3>
+    <p>Leave a parent's phone number and a teacher will send the full topic report and answer any questions. Free, no obligation.</p>
+    <form id="leadForm" novalidate>
+      <label class="field" for="leadPhone">Parent's phone number</label>
+      <input id="leadPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 9911 2233" maxlength="20" required>
+      <label class="field" for="leadParent">Parent's name <span class="opt">(optional)</span></label>
+      <input id="leadParent" name="parent" type="text" autocomplete="name" maxlength="60">
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="consent" id="consentText">By sending this you agree that Axiom Centre may contact you about this level check. We use your number only for placement and follow-up, never sell or share it, and delete it on request.
+        <span lang="mn" class="mn-line">Утасны дугаарыг зөвхөн энэ тесттэй холбоотой холбоо барихад ашиглана. Хэнд ч зарахгүй, дамжуулахгүй; хүссэн үедээ устгуулж болно.</span></p>
+      <p class="form-error" id="leadError" role="alert" hidden></p>
+      <button class="btn btn-primary btn-xl" type="submit" id="leadSubmit">Send me the full report</button>
+    </form>
+    <div id="leadDone" class="lead-done" role="status" hidden>
+      <strong>Thank you. We have your number.</strong>
+      <span>A teacher will contact you within 24 hours.</span>
+    </div>
+    <p class="or">or reach us right now</p>
+    <div class="cta-stack" data-cta></div>
+  </div>
+
+  <div class="card">
+    <h3>Recommended course</h3>
+    <p class="course-name" id="courseName"></p>
+    <p id="courseWhy"></p>
+    <h4>What the first weeks would cover</h4>
+    <p id="firstWeeks"></p>
+    <p class="fine">Your teacher: the centre's founder, with CSCA Maths 95, an A in A Level Maths and SAT Maths 800. These are the teacher's own results, not a promise for any student.</p>
+  </div>
+
+  <div class="card">
+    <h3>Class facts</h3>
+    <ul class="facts">
+      <li>Classes start <strong id="factStart"></strong></li>
+      <li><strong>3 classes</strong> a week, <strong>120 minutes</strong> each</li>
+      <li>Groups of <strong>6 to 8</strong> students</li>
+      <li><strong>In person</strong> in Ulaanbaatar</li>
+    </ul>
+    <div class="price" id="priceBlock"></div>
+  </div>
+
+  <div class="card next-card">
+    <h3>Next step</h3>
+    <div class="cta-stack" data-cta></div>
+    <p class="fine disclaimer">This check gives an indication only. 20 questions cannot predict an exam grade, and no grade or score is promised.</p>
+    <button class="btn btn-ghost" id="retakeBtn" type="button">Start a new check</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer" lang="en">
+  <div class="foot-grid">
+    <div>
+      <p class="foot-brand">AXIOM <span>CENTRE</span></p>
+      <p>Call <a href="tel:+97689660011" data-ev="call_tap">8966 0011</a> · <a href="tel:+97660481054" data-ev="call_tap">6048 1054</a></p>
+      <p lang="mn" id="footAddress"></p>
+    </div>
+    <div>
+      <p><strong>Privacy.</strong> We collect only the student's first name (optional), school year, answers, and a parent's phone number and name (optional). Used only for placement and follow-up. Deleted on request. Never sold or shared. Students are minors, so contact details come from the parent.</p>
+    </div>
+  </div>
+
+  <details class="credits" id="credits">
+    <summary>Question credits and copyright</summary>
+    <div class="credits-body">
+      <p id="creditOpenstax"></p>
+      <p id="creditOriginal"></p>
+      <ul class="credit-list" id="creditList"></ul>
+      <p><strong>Cambridge.</strong> “A Level”, “AS Level” and “9709” refer to a Cambridge International syllabus. No Cambridge past-paper questions are reproduced here, and Axiom Centre is not affiliated with or endorsed by Cambridge University Press &amp; Assessment, OpenStax or CSCA.</p>
+      <p><strong>Usage.</strong> Questions are used here only to place students in the right class. Please do not copy, republish or share the question set or answer keys. The adapted OpenStax questions remain available to everyone under CC BY 4.0 from the original book.</p>
+      <p>Access OpenStax for free at <a href="https://openstax.org/books/precalculus-2e/pages/1-introduction-to-functions" rel="noopener">openstax.org/books/precalculus-2e</a>.</p>
+    </div>
+  </details>
+  <p class="foot-fine">© Axiom Centre. The level check gives an indication of a starting point only and is not a grade prediction or guarantee.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

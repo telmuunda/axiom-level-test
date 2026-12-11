@@ -1,0 +1,17 @@
+{
+  "name": "axiom-level-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Axiom Centre free maths level check (AS/A Level Maths 9709). Static site, no build step needed to run.",
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "questions:verify": "python3 scripts/author_questions.py",
+    "questions:build": "node scripts/build-questions.mjs",
+    "questions": "npm run questions:verify && npm run questions:build"
+  },
+  "devDependencies": {
+    "@fontsource/bebas-neue": "^5.0.0",
+    "@fontsource/montserrat": "^5.0.0",
+    "katex": "^0.16.0"
+  }
+}
