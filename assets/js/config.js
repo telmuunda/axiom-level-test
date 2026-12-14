@@ -14,8 +14,8 @@ window.AXIOM = {
 
   PHONES: [ { label: '8966 0011', tel: '+97689660011' } ],
 
-  // TODO(owner): replace with the Axiom Facebook page username, e.g. https://m.me/axiomcentre
-  MESSENGER_URL: 'https://m.me/REPLACE_WITH_AXIOM_PAGE_USERNAME',
+  // Messenger chat with the Axiom Facebook page (facebook.com/axiomcentre)
+  MESSENGER_URL: 'https://m.me/axiomcentre',
 
   // Google Apps Script web-app URL (see apps-script/README). Empty = the email report form is hidden.
   LEAD_ENDPOINT: 'https://script.google.com/macros/s/AKfycbwz6CkyLjtj_PokOYisuApKjRpZkFH-K_-Ak3rlsxs2lc2W_QsazG4Vt4MzMRh0hVc3/exec',
