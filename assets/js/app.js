@@ -13,8 +13,23 @@
     trig:       { name: 'Trigonometry', tip: 'Practise using sin²x + cos²x = 1 to reduce to one trig function, then list every solution in the interval. Use radians for arc and sector problems.' },
     series:     { name: 'Sequences and series', tip: 'Practise the nth-term formula a + (n - 1)d and binomial expansions. Write out the first few terms to check your work.' },
     diff:       { name: 'Differentiation', tip: 'Practise the chain rule and tangents: differentiate, substitute x to get the gradient, then use the point on the curve.' },
-    integ:      { name: 'Integration', tip: 'Practise rewriting roots and fractions as powers of x before integrating, then substitute the limits carefully. For area, find where the curves meet first.' }
+    integ:      { name: 'Integration', tip: 'Practise rewriting roots and fractions as powers of x before integrating, then substitute the limits carefully. For area, find where the curves meet first.' },
+    cs_alg:    { name: 'Sets and inequalities', tip: 'Practise solving inequalities with a sign chart: find the critical values, then test each interval. Never multiply both sides by an expression whose sign you do not know.' },
+    cs_func:   { name: 'Functions and derivatives', tip: 'Practise finding domains, rewriting f(x+1) as f(x) by substitution, and using the derivative to find maximum and minimum values.' },
+    cs_trig:   { name: 'Trigonometry', tip: 'Practise the double-angle formulas, check the sign of each ratio from the quadrant, and combine a sin x + b cos x into a single wave to find its range.' },
+    cs_seq:    { name: 'Sequences', tip: 'Practise the nth-term and sum formulas for arithmetic and geometric sequences. Find the first term and difference or ratio before anything else.' },
+    cs_geo:    { name: 'Geometry', tip: 'Practise completing the square for circles, the distance formula, tangent conditions and lengths inside 3D solids. Draw a sketch first.' },
+    cs_cvec:   { name: 'Vectors and complex numbers', tip: 'Practise multiplying complex numbers (remember i times i is -1) and using the dot product: perpendicular vectors have a dot product of zero.' },
+    cs_prob:   { name: 'Probability and statistics', tip: 'Practise counting all equally likely outcomes, handling draws without replacement, and working out the mean before the variance.' }
   };
+  // single-question topics are rated together with their syllabus module
+  var TOPIC_GROUP = { cs_stat: 'cs_prob', cs_calc: 'cs_func' };
+  var topicKey = function (t) { return TOPIC_GROUP[t] || t; };
+  var TRACKS = {
+    asa:  { file: 'data/questions.json',      tag: 'AS / A LEVEL MATHS', course: 'AS / A Level Maths (Cambridge 9709)', short: 'AS / A Level Maths' },
+    csca: { file: 'data/questions-csca.json', tag: 'CSCA MATHS',         course: 'CSCA Maths',                          short: 'CSCA Maths' }
+  };
+  function trackKey() { return state.track === 'csca' ? 'csca' : 'asa'; }
   var BAND_TEXT = {
     Foundation: { head: 'A clear starting point: we build the core first.', body: 'Some core topics need rebuilding first. A teacher would start from the basics and move at a steady pace, so nothing is rushed.' },
     Developing: { head: 'A solid base with room to grow.', body: 'Some topics are secure and others need focused work. That is exactly what a targeted plan is for.' },
@@ -87,11 +102,13 @@
   window.addEventListener('online', flush);
 
   /* ---------- data ---------- */
-  var bank = null, byId = {};
+  var banks = {}, bank = null, byId = {};
   function loadBank() {
-    if (bank) return Promise.resolve(bank);
-    return fetch('data/questions.json').then(function (r) { return r.json(); }).then(function (d) {
-      bank = d; d.questions.forEach(function (q) { byId[q.id] = q; }); renderCredits(); return d;
+    var key = trackKey();
+    function use(d) { if (key === trackKey()) bank = d; return d; }
+    if (banks[key]) return Promise.resolve(use(banks[key]));
+    return fetch(TRACKS[key].file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      banks[key] = d; d.questions.forEach(function (q) { byId[q.id] = q; }); if (key === 'asa') renderCredits(d); return use(d);
     });
   }
   var katexP = null;
@@ -113,11 +130,11 @@
   }
 
   /* ---------- views ---------- */
-  var VIEWS = ['intro', 'track', 'csca', 'about', 'test', 'result'], cur = 'intro';
+  var VIEWS = ['intro', 'track', 'about', 'test', 'result'], cur = 'intro';
   function show(name) {
     cur = name;
     VIEWS.forEach(function (v) { var el = $('#view-' + v); el.hidden = v !== name; el.classList.toggle('active', v === name); });
-    $('#topbarTag').textContent = name === 'intro' ? 'LEVEL CHECK' : 'AS / A LEVEL MATHS';
+    $('#topbarTag').textContent = name === 'intro' || name === 'track' ? 'LEVEL CHECK' : TRACKS[trackKey()].tag;
     window.scrollTo(0, 0);
     var h = $('#view-' + name + ' h1, #view-' + name + ' h2'); if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} }
   }
@@ -162,10 +179,9 @@
     b.addEventListener('click', function () {
       $$('#view-track .choice').forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
       var t = b.getAttribute('data-track'); state.track = t; save(); ev('track_chosen', { chosen: t });
-      if (t === 'csca') go('csca'); else go('about');
+      loadBank().then(function () { go('about'); }).catch(function () { toast('Could not load the test. Please check your connection and try again.'); });
     });
   });
-  $('#cscaBack').addEventListener('click', function () { go('track'); });
 
   var yearSel = null;
   function checkAbout() { $('#beginTest').disabled = !yearSel; }
@@ -221,7 +237,7 @@
     $('#qCounter').textContent = 'Question ' + (state.idx + 1) + ' of ' + TEST_LEN;
     var done = state.idx; $('#progressBar').style.width = (done / TEST_LEN * 100) + '%';
     var pb = $('#progress'); pb.setAttribute('aria-valuenow', done);
-    $('#topicChip').textContent = TOPICS[q.topic].name;
+    $('#topicChip').textContent = TOPICS[topicKey(q.topic)].name;
     $('#qHeading').textContent = 'Question ' + (state.idx + 1);
     $('#stem').innerHTML = fmt(q.stem);
     $('#qSource').textContent = sourceLine(q);
@@ -296,7 +312,7 @@
   function compute() {
     var pts = 0, topics = {};
     bank.questions.forEach(function (q) {
-      var t = topics[q.topic] || (topics[q.topic] = { got: 0, max: 0, n: 0 }), w = C.TIER_POINTS[q.tier], a = state.answers[q.id];
+      var k = topicKey(q.topic), t = topics[k] || (topics[k] = { got: 0, max: 0, n: 0 }), w = C.TIER_POINTS[q.tier], a = state.answers[q.id];
       t.max += w; t.n++; if (a && a.ok) { t.got += w; pts += w; }
     });
     var band = C.BANDS[0].label; C.BANDS.forEach(function (b) { if (pts >= b.min) band = b.label; });
@@ -347,17 +363,17 @@
     $('#topicList').innerHTML = list;
     weak.sort(function (a, b) { return a.p - b.p; }); dev.sort(function (a, b) { return a.p - b.p; });
     var focus = weak.concat(dev).slice(0, 3).map(function (x) { return TOPICS[x.k].name.toLowerCase(); });
-    var fw = '';
-    if (r.band === 'Foundation') fw = 'Weeks 1 to 2 rebuild the foundations' + (focus.length ? ' in ' + focus.join(', ') : '') + ', then move into straight lines, functions and trigonometry at a steady pace.';
-    else if (r.band === 'Developing') fw = 'Weeks 1 to 2 strengthen ' + (focus.length ? focus.join(', ') : 'the weaker topics') + ', then move into the Pure Mathematics 1 core.';
-    else if (r.band === 'Secure') fw = (focus.length ? 'Weeks 1 to 2 close the gaps in ' + focus.join(', ') + ' and start' : 'From week 1 we start') + ' exam-style Pure Mathematics 1 practice.';
-    else fw = 'From week 1: exam-style Pure Mathematics 1 problems, with extension into Pure Mathematics 3 topics and timed practice.';
-    $('#courseName').textContent = 'AS / A Level Maths (Cambridge 9709)';
+    var csca = trackKey() === 'csca', fw = '';
+    if (r.band === 'Foundation') fw = 'Weeks 1 to 2 rebuild the foundations' + (focus.length ? ' in ' + focus.join(', ') : '') + (csca ? ', then work through the rest of the CSCA syllabus at a steady pace.' : ', then move into straight lines, functions and trigonometry at a steady pace.');
+    else if (r.band === 'Developing') fw = 'Weeks 1 to 2 strengthen ' + (focus.length ? focus.join(', ') : 'the weaker topics') + (csca ? ', then move through the rest of the CSCA syllabus.' : ', then move into the Pure Mathematics 1 core.');
+    else if (r.band === 'Secure') fw = (focus.length ? 'Weeks 1 to 2 close the gaps in ' + focus.join(', ') + ' and start' : 'From week 1 we start') + ' exam-style ' + (csca ? 'CSCA' : 'Pure Mathematics 1') + ' practice.';
+    else fw = csca ? 'From week 1: exam-style CSCA problems with timed practice.' : 'From week 1: exam-style Pure Mathematics 1 problems, with extension into Pure Mathematics 3 topics and timed practice.';
+    $('#courseName').textContent = TRACKS[trackKey()].course;
     $('#courseWhy').textContent = 'Based on the topics tested, this is the class that fits' + (state.name ? ' ' + state.name : ' your child') + ' best. It is taught in person in a small group.';
     $('#firstWeeks').textContent = fw;
     $('#factStart').textContent = C.CLASSES_START_TEXT;
     $('#priceBlock').innerHTML = priceHtml();
-    lastSummary = 'Hello Axiom Centre! ' + (state.name ? state.name + ' ' : 'My child ') + 'did the free level check (AS / A Level Maths). Level: ' + r.band + ' (' + r.pts + '/40).' + (focus.length ? ' To work on: ' + focus.join(', ') + '.' : '') + ' I would like to know about the class.';
+    lastSummary = 'Hello Axiom Centre! ' + (state.name ? state.name + ' ' : 'My child ') + 'did the free level check (' + TRACKS[trackKey()].short + '). Level: ' + r.band + ' (' + r.pts + '/40).' + (focus.length ? ' To work on: ' + focus.join(', ') + '.' : '') + ' I would like to know about the class.';
     $('#reportBox').hidden = !C.LEAD_ENDPOINT;   // never promise an email that cannot be sent
     if (state.leadSent) { $('#leadForm').hidden = true; $('#leadDone').hidden = false; }
     go('result');
@@ -392,11 +408,10 @@
   });
 
   /* ---------- credits (generated from the question data) ---------- */
-  function renderCredits() {
-    if (!bank) return;
+  function renderCredits(bank) {
     var ox = bank.questions.filter(function (q) { return q.source.kind === 'openstax'; }), orig = bank.questions.length - ox.length;
     $('#creditOpenstax').innerHTML = '<strong>OpenStax.</strong> ' + ox.length + ' of the ' + bank.questions.length + ' questions are adapted from <em>Precalculus 2e</em> by Jay Abramson (Arizona State University) with contributing authors, © Rice University / OpenStax, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Changes made: each exercise was reformatted as a multiple-choice or numeric question, some units and wording were changed, and the answer options were written by Axiom Centre. OpenStax does not endorse Axiom Centre or this test.';
-    $('#creditOriginal').innerHTML = '<strong>Original questions.</strong> The other ' + orig + ' questions (differentiation and integration) were written by Axiom Centre.';
+    $('#creditOriginal').innerHTML = '<strong>Original questions.</strong> The other ' + orig + ' AS / A Level questions (differentiation and integration), and all CSCA questions, were written by Axiom Centre.';
     var items = bank.questions.slice().sort(function (a, b) { return a.id - b.id; }).filter(function (q) { return q.source.kind === 'openstax'; }).map(function (q) {
       return '<li>Bank question ' + q.id + ': ' + esc(q.source.section) + ', exercise ' + esc(q.source.exercise) + '</li>';
     });
@@ -413,6 +428,7 @@
     $('#startBtn').parentNode.insertBefore(box, $('#startBtn'));
     $('#resumeBtn').addEventListener('click', function () {
       Promise.all([loadBank(), loadKatex()]).then(function () {
+        $('#topbarTag').textContent = TRACKS[trackKey()].tag;
         if (state.stage === 'result') { showResult(compute()); }
         else { go('test'); startTest(); }
       });

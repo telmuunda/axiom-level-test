@@ -48,11 +48,13 @@ Public repo note: `question-bank/questions.src.json` holds the plain answers. Th
 2. `pip install sympy && npm run questions` regenerates `question-bank/questions.src.json` and the hashed `data/questions.json`.
 3. Commit and push.
 
+**CSCA:** edit `question-bank/csca.src.json` (kept out of git: it holds plain answers, so back it up), then run `node scripts/build-questions.mjs csca`. That step only hashes the answers; check them by hand.
+
 Maths is typed as LaTeX between `$...$`. `**bold**` is supported.
 
 ## Known gaps vs the requirements PDF
 
-- **CSCA Maths**: no verified question set yet, so the track shows a "almost ready, message us" screen (the PDF's own risk plan: launch AS/A Level first). The topic list needs the owner's confirmation from csca.cn.
+- **CSCA Maths**: 20 original questions in `data/questions-csca.json`. Not covered yet: normal distribution, ellipse/hyperbola/parabola, power and logarithmic functions. Shares the AS/A band cut-offs; pilot before relying on them.
 - **Mongolian-only (PDF) vs English test (this brief)**: followed this brief. Only the intro and the consent translation are Mongolian.
 - **Not built**: the Messenger notification channel (email + Sheet only), F14 second question variants, a human-reviewed native-speaker pass, the pilot.
 - **Price conflict to resolve**: the project context lists the in-person maths course at 450,000 MNT/month; the requirements PDF says 300,000 regular / 250,000 early-bird per course per month. The site uses the PDF. Change `PRICES_MNT` if that is wrong.

@@ -55,8 +55,9 @@ function handleLead_(d) {
   if (ownerSet) {
     MailApp.sendEmail({
       to: OWNER_EMAIL,
-      subject: 'New level-check lead (' + r.band + ', ' + r.points + '/40)' + (sent ? '' : ' - REPORT NOT SENT'),
+      subject: 'New level-check lead (' + (r.track === 'csca' ? 'CSCA, ' : 'AS/A, ') + r.band + ', ' + r.points + '/40)' + (sent ? '' : ' - REPORT NOT SENT'),
       body: 'Email: ' + email + '\nParent: ' + clean_(d.parentName) + '\nStudent: ' + clean_(d.studentName) + ' (' + clean_(d.year) + ')\n' +
+            'Course: ' + COURSES[r.track] + '\n' +
             'Level: ' + r.band + ', ' + r.points + '/40\n' +
             'Needs work: ' + (weak.join(', ') || 'none') + '\nDeveloping: ' + (dev.join(', ') || 'none') + '\n' +
             'Campaign tag: ' + clean_(d.campaign) + '\n\n' +
@@ -79,8 +80,16 @@ var TOPICS = {
   trig:       { name: 'Trigonometry', tip: 'Practise using sin\u00b2x + cos\u00b2x = 1 to reduce to one trig function, then list every solution in the interval. Use radians for arc and sector problems.' },
   series:     { name: 'Sequences and series', tip: 'Practise the nth-term formula a + (n - 1)d and binomial expansions. Write out the first few terms to check your work.' },
   diff:       { name: 'Differentiation', tip: 'Practise the chain rule and tangents: differentiate, substitute x to get the gradient, then use the point on the curve.' },
-  integ:      { name: 'Integration', tip: 'Practise rewriting roots and fractions as powers of x before integrating, then substitute the limits carefully. For area, find where the curves meet first.' }
+  integ:      { name: 'Integration', tip: 'Practise rewriting roots and fractions as powers of x before integrating, then substitute the limits carefully. For area, find where the curves meet first.' },
+  cs_alg:    { name: 'Sets and inequalities', tip: 'Practise solving inequalities with a sign chart: find the critical values, then test each interval. Never multiply both sides by an expression whose sign you do not know.' },
+  cs_func:   { name: 'Functions and derivatives', tip: 'Practise finding domains, rewriting f(x+1) as f(x) by substitution, and using the derivative to find maximum and minimum values.' },
+  cs_trig:   { name: 'Trigonometry', tip: 'Practise the double-angle formulas, check the sign of each ratio from the quadrant, and combine a sin x + b cos x into a single wave to find its range.' },
+  cs_seq:    { name: 'Sequences', tip: 'Practise the nth-term and sum formulas for arithmetic and geometric sequences. Find the first term and difference or ratio before anything else.' },
+  cs_geo:    { name: 'Geometry', tip: 'Practise completing the square for circles, the distance formula, tangent conditions and lengths inside 3D solids. Draw a sketch first.' },
+  cs_cvec:   { name: 'Vectors and complex numbers', tip: 'Practise multiplying complex numbers (remember i times i is -1) and using the dot product: perpendicular vectors have a dot product of zero.' },
+  cs_prob:   { name: 'Probability and statistics', tip: 'Practise counting all equally likely outcomes, handling draws without replacement, and working out the mean before the variance.' }
 };
+var COURSES = { asa: 'AS / A Level, Cambridge 9709', csca: 'CSCA Maths' };
 var BANDS = [
   { min: 0,  label: 'Foundation', text: 'Some core topics need rebuilding first. A teacher would start from the basics and move at a steady pace, so nothing is rushed.' },
   { min: 11, label: 'Developing', text: 'Some topics are secure and others need focused work. That is exactly what a targeted plan is for.' },
@@ -94,12 +103,15 @@ function result_(d) {
   var band = BANDS[0];
   BANDS.forEach(function (b) { if (points >= b.min) band = b; });
   var given = d.topics || {}, topics = {};
-  Object.keys(TOPICS).forEach(function (k) { if (STATES.hasOwnProperty(given[k])) topics[k] = given[k]; });
-  return { points: points, band: band.label, text: band.text, topics: topics };
+  var track = d.track === 'csca' ? 'csca' : 'asa';
+  Object.keys(TOPICS).forEach(function (k) {
+    if ((k.indexOf('cs_') === 0) === (track === 'csca') && STATES.hasOwnProperty(given[k])) topics[k] = given[k];
+  });
+  return { track: track, points: points, band: band.label, text: band.text, topics: topics };
 }
 
 function report_(r) {
-  var lines = ['Hello,', '', 'Here is the full report from the Axiom Centre maths level check (AS / A Level, Cambridge 9709).', '',
+  var lines = ['Hello,', '', 'Here is the full report from the Axiom Centre maths level check (' + COURSES[r.track] + ').', '',
                'LEVEL: ' + r.band + ' (' + r.points + ' / 40 points)', r.text, '', 'TOPIC BY TOPIC'];
   Object.keys(r.topics).forEach(function (k) {
     lines.push('- ' + TOPICS[k].name + ': ' + STATES[r.topics[k]]);
@@ -121,12 +133,13 @@ var INK = '#1b1b1b', PAPER = '#efeeea', ORANGE = '#ff8850', MUTED = '#55554f';
 var BODY_FONT = "Montserrat,'Helvetica Neue',Arial,sans-serif";
 var HEAD_FONT = "'Bebas Neue','Arial Narrow',Impact,sans-serif";
 
-function firstWeeks_(band, focus) {
+function firstWeeks_(band, focus, track) {
+  var csca = track === 'csca';
   var list = focus.map(function (k) { return TOPICS[k].name.toLowerCase(); }).join(', ');
-  if (band === 'Foundation') return 'Weeks 1 to 2 rebuild the foundations' + (list ? ' in ' + list : '') + ', then move into straight lines, functions and trigonometry at a steady pace.';
-  if (band === 'Developing') return 'Weeks 1 to 2 strengthen ' + (list || 'the weaker topics') + ', then move into the Pure Mathematics 1 core.';
-  if (band === 'Secure') return (list ? 'Weeks 1 to 2 close the gaps in ' + list + ' and start' : 'From week 1 we start') + ' exam-style Pure Mathematics 1 practice.';
-  return 'From week 1: exam-style Pure Mathematics 1 problems, with extension into Pure Mathematics 3 topics and timed practice.';
+  if (band === 'Foundation') return 'Weeks 1 to 2 rebuild the foundations' + (list ? ' in ' + list : '') + (csca ? ', then work through the rest of the CSCA syllabus at a steady pace.' : ', then move into straight lines, functions and trigonometry at a steady pace.');
+  if (band === 'Developing') return 'Weeks 1 to 2 strengthen ' + (list || 'the weaker topics') + (csca ? ', then move through the rest of the CSCA syllabus.' : ', then move into the Pure Mathematics 1 core.');
+  if (band === 'Secure') return (list ? 'Weeks 1 to 2 close the gaps in ' + list + ' and start' : 'From week 1 we start') + ' exam-style ' + (csca ? 'CSCA' : 'Pure Mathematics 1') + ' practice.';
+  return csca ? 'From week 1: exam-style CSCA problems with timed practice.' : 'From week 1: exam-style Pure Mathematics 1 problems, with extension into Pure Mathematics 3 topics and timed practice.';
 }
 
 function reportHtml_(r) {
@@ -164,14 +177,14 @@ function reportHtml_(r) {
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + PAPER + '"><tr><td align="center" style="padding:20px 10px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px">' +
     row('<div style="font-family:' + HEAD_FONT + ';font-size:28px;letter-spacing:3px;color:#ffffff">AXIOM <span style="color:' + ORANGE + '">CENTRE</span></div>' +
-        '<div style="color:#cfcfca;font-size:13px;margin-top:2px">Maths level check &middot; AS / A Level (Cambridge 9709)</div>' +
+        '<div style="color:#cfcfca;font-size:13px;margin-top:2px">Maths level check &middot; ' + COURSES[r.track] + '</div>' +
         '<div style="font-family:' + HEAD_FONT + ';font-size:52px;line-height:1.1;letter-spacing:1px;color:' + ORANGE + ';margin-top:22px">' + r.band.toUpperCase() + '</div>' +
         '<div style="color:#ffffff;font-weight:700">' + r.points + ' / 40 points</div>' +
         '<div style="color:#dddddd;margin-top:10px">' + r.text + '</div>', INK, '26px 24px') +
     row('&nbsp;', ORANGE, '0;height:6px;font-size:0;line-height:0') +
     row(weakBlock) +
     strongBlock +
-    row(heading('HOW WE WOULD START AT AXIOM') + '<div>' + firstWeeks_(r.band, focus) + '</div>' +
+    row(heading('HOW WE WOULD START AT AXIOM') + '<div>' + firstWeeks_(r.band, focus, r.track) + '</div>' +
         '<div style="margin-top:12px">Small groups of 6 to 8, in person in Ulaanbaatar. 3 classes a week, 120 minutes each. Classes start <strong>21 December</strong>.</div>' +
         '<div style="margin-top:12px">' + fee + '</div>') +
     row('<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto"><tr><td style="background:' + ORANGE + ';border-radius:10px">' +
