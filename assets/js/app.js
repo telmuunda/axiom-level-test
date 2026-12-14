@@ -130,8 +130,7 @@
   var lastSummary = '';
   function ctaHtml() {
     return '<button type="button" class="btn btn-primary btn-xl" data-act="messenger">Message us on Messenger</button>' +
-      '<a class="btn btn-dark btn-xl" data-act="call" href="tel:' + C.PHONES[0].tel + '">Call ' + C.PHONES[0].label + '</a>' +
-      '<p class="fine" style="text-align:center;margin:0">or call <a href="tel:' + C.PHONES[1].tel + '" data-act="call">' + C.PHONES[1].label + '</a></p>';
+      '<a class="btn btn-dark btn-xl" data-act="call" href="tel:' + C.PHONES[0].tel + '">Call ' + C.PHONES[0].label + '</a>';
   }
   function wireCtas() {
     $$('[data-cta]').forEach(function (el) { el.innerHTML = ctaHtml(); });
@@ -359,34 +358,36 @@
     $('#factStart').textContent = C.CLASSES_START_TEXT;
     $('#priceBlock').innerHTML = priceHtml();
     lastSummary = 'Hello Axiom Centre! ' + (state.name ? state.name + ' ' : 'My child ') + 'did the free level check (AS / A Level Maths). Level: ' + r.band + ' (' + r.pts + '/40).' + (focus.length ? ' To work on: ' + focus.join(', ') + '.' : '') + ' I would like to know about the class.';
+    $('#reportBox').hidden = !C.LEAD_ENDPOINT;   // never promise an email that cannot be sent
     if (state.leadSent) { $('#leadForm').hidden = true; $('#leadDone').hidden = false; }
     go('result');
   }
   $('#retakeBtn').addEventListener('click', function () {
     state = blank(); state.campaign = campaign; save(); yearSel = null; $('#studentName').value = '';
     $$('#yearChips .chip,#view-track .choice').forEach(function (x) { x.setAttribute('aria-checked', 'false'); }); checkAbout();
-    $('#leadForm').hidden = false; $('#leadDone').hidden = true; $('#leadForm').reset(); refreshResume(); go('intro');
+    $('#leadForm').hidden = false; $('#leadDone').hidden = true; $('#leadForm').reset(); $('#leadSentTo').textContent = ''; refreshResume(); go('intro');
   });
 
   /* ---------- lead capture ---------- */
-  function normPhone(s) {
-    var d = String(s).replace(/[^\d]/g, ''); if (d.indexOf('976') === 0 && d.length === 11) d = d.slice(3);
-    return /^\d{8}$/.test(d) ? '+976' + d : null;
+  function normEmail(s) {
+    var v = String(s).trim().toLowerCase();
+    return v.length <= 100 && /^[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)*\.[a-z]{2,}$/.test(v) ? v : null;
   }
   $('#leadForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var err = $('#leadError'); err.hidden = true;
     var f = e.target;
     if (f.website.value) { $('#leadForm').hidden = true; $('#leadDone').hidden = false; return; }      // honeypot
-    var phone = normPhone(f.phone.value);
-    if (!phone) { err.textContent = 'Please enter an 8-digit Mongolian phone number, for example 9911 2233.'; err.hidden = false; f.phone.focus(); return; }
+    var email = normEmail(f.email.value);
+    if (!email) { err.textContent = 'Please enter a valid email address, for example name@gmail.com.'; err.hidden = false; f.email.focus(); return; }
     var r = compute();
     var answers = state.order.map(function (id) { var a = state.answers[id] || {}; return { id: id, ok: !!a.ok, skipped: !!a.skipped, sec: Math.round((a.ms || 0) / 1000) }; });
     var topics = {}; Object.keys(r.topics).forEach(function (k) { topics[k] = r.topics[k].state; });
-    post({ type: 'lead', sid: state.sid, campaign: campaign, t: new Date().toISOString(), phone: phone, parentName: f.parent.value.trim().slice(0, 60),
+    post({ type: 'lead', sid: state.sid, campaign: campaign, t: new Date().toISOString(), email: email, parentName: f.parent.value.trim().slice(0, 60),
       studentName: state.name, year: state.year, track: state.track, points: r.pts, band: r.band, topics: topics, answers: answers,
       totalSeconds: Math.round(state.elapsedMs / 1000), consent: true });
-    state.leadSent = true; save(); ev('phone_left');
+    state.leadSent = true; save(); ev('email_left');
+    $('#leadSentTo').textContent = ' to ' + email;
     $('#leadForm').hidden = true; $('#leadDone').hidden = false;
   });
 

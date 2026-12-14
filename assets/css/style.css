@@ -74,7 +74,7 @@ main{max-width:640px;margin:0 auto;padding-bottom:24px}
 .chip[aria-checked=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0}
 .field{display:block;font-weight:600;margin:14px 0 6px}.opt{font-weight:400;color:var(--muted)}
-input[type=text],input[type=tel]{width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+input[type=text],input[type=tel],input[type=email]{width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
 input:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px rgba(255,136,80,.45)}
 .hint,.fine{font-size:.84rem;color:var(--muted)}
 .hp{position:absolute;left:-9999px;height:0;overflow:hidden}

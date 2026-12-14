@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Хүүхдийнхээ математикийн түвшинг үнэгүй шалгаарай | Axiom Centre">
 <meta property="og:description" content="15–20 минут, бүртгэлгүй, төлбөргүй. Түвшин болон тохирох ангийг энгийн хэлээр хэлж өгнө.">
-<meta property="og:image" content="assets/img/og.png">
+<meta property="og:image" content="https://telmuunda.github.io/axiom-level-test/assets/img/og.png">
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <noscript><style>.js-only{display:none!important}</style></noscript>
@@ -45,14 +45,14 @@
     <ol class="steps">
       <li><span class="n">1</span><div><strong>Хүүхэд 20 асуултад хариулна.</strong> Нэг дэлгэц дээр нэг асуулт. Мэдэхгүй бол “Мэдэхгүй” гэж алгасч болно.</div></li>
       <li><span class="n">2</span><div><strong>Үр дүн шууд гарна.</strong> Түвшин, хүчтэй болон сул сэдвүүд, юуг түрүүлж давтахыг харуулна.</div></li>
-      <li><span class="n">3</span><div><strong>Дараагийн алхмаа сонгоно.</strong> Хүсвэл утасны дугаараа үлдээж бүрэн тайлан авна, эсвэл Messenger, утсаар шууд холбогдоно.</div></li>
+      <li><span class="n">3</span><div><strong>Дараагийн алхмаа сонгоно.</strong> Хүсвэл имэйл хаягаа үлдээж бүрэн тайлан авна, эсвэл Messenger, утсаар шууд холбогдоно.</div></li>
     </ol>
     <h3>Анхаарах зүйл</h3>
     <ul class="notes">
       <li><strong>Тест англи хэл дээр.</strong> Cambridge A Level шалгалт англиар өгдөг тул асуулт болон үр дүн англиар байна.</li>
       <li><strong>Хүүхэд өөрөө хийвэл үнэн зөв.</strong> Тайван орчинд, тооцоолуур болон цаас ашиглаж болно. Хэн нэгний тусламжгүй хийх нь хамгийн сайн.</li>
       <li><strong>Энэ нь дүнгийн таамаг биш.</strong> 20 асуулт нь зөвхөн хаанаас эхлэхийг заасан чиг. Шалгалтын дүн амлахгүй.</li>
-      <li><strong>Нууцлал.</strong> Утасны дугаарыг зөвхөн үр дүнгээ илгээх, холбогдоход ашиглана. Хэнд ч зарахгүй, дамжуулахгүй. Хүссэн үедээ устгуулж болно.</li>
+      <li><strong>Нууцлал.</strong> Имэйл хаягийг зөвхөн үр дүнгээ илгээх, холбогдоход ашиглана. Хэнд ч зарахгүй, дамжуулахгүй. Хүссэн үедээ устгуулж болно.</li>
     </ul>
     <button class="btn btn-dark" id="startBtn2" type="button">Тест эхлүүлэх</button>
   </div>
@@ -151,24 +151,26 @@
   </div>
 
   <div class="card parent-card" id="parentCard">
-    <h3>Get the full report</h3>
-    <p>Leave a parent's phone number and a teacher will send the full topic report and answer any questions. Free, no obligation.</p>
+    <div id="reportBox">
+    <h3>Get the full report by email</h3>
+    <p>Enter a parent's email address and we will send the full topic report. Free, no obligation.</p>
     <form id="leadForm" novalidate>
-      <label class="field" for="leadPhone">Parent's phone number</label>
-      <input id="leadPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 9911 2233" maxlength="20" required>
+      <label class="field" for="leadEmail">Parent's email address</label>
+      <input id="leadEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="e.g. name@gmail.com" maxlength="100" required>
       <label class="field" for="leadParent">Parent's name <span class="opt">(optional)</span></label>
       <input id="leadParent" name="parent" type="text" autocomplete="name" maxlength="60">
       <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <p class="consent" id="consentText">By sending this you agree that Axiom Centre may contact you about this level check. We use your number only for placement and follow-up, never sell or share it, and delete it on request.
-        <span lang="mn" class="mn-line">Утасны дугаарыг зөвхөн энэ тесттэй холбоотой холбоо барихад ашиглана. Хэнд ч зарахгүй, дамжуулахгүй; хүссэн үедээ устгуулж болно.</span></p>
+      <p class="consent" id="consentText">By sending this you agree that Axiom Centre may email you the report and contact you about this level check. We use your email only for placement and follow-up, never sell or share it, and delete it on request.
+        <span lang="mn" class="mn-line">Имэйл хаягийг зөвхөн тайлан илгээх болон энэ тесттэй холбоотой холбоо барихад ашиглана. Хэнд ч зарахгүй, дамжуулахгүй; хүссэн үедээ устгуулж болно.</span></p>
       <p class="form-error" id="leadError" role="alert" hidden></p>
-      <button class="btn btn-primary btn-xl" type="submit" id="leadSubmit">Send me the full report</button>
+      <button class="btn btn-primary btn-xl" type="submit" id="leadSubmit">Email me the full report</button>
     </form>
     <div id="leadDone" class="lead-done" role="status" hidden>
-      <strong>Thank you. We have your number.</strong>
-      <span>A teacher will contact you within 24 hours.</span>
+      <strong>Thank you. Your report is on its way<span id="leadSentTo"></span>.</strong>
+      <span>Check your inbox and spam folder in a few minutes. Nothing there? Message or call us.</span>
     </div>
     <p class="or">or reach us right now</p>
+    </div>
     <div class="cta-stack" data-cta></div>
   </div>
 
@@ -206,11 +208,12 @@
   <div class="foot-grid">
     <div>
       <p class="foot-brand">AXIOM <span>CENTRE</span></p>
-      <p>Call <a href="tel:+97689660011" data-ev="call_tap">8966 0011</a> · <a href="tel:+97660481054" data-ev="call_tap">6048 1054</a></p>
+      <p>Call <a href="tel:+97689660011" data-ev="call_tap">8966 0011</a></p>
       <p lang="mn" id="footAddress"></p>
     </div>
     <div>
-      <p><strong>Privacy.</strong> We collect only the student's first name (optional), school year, answers, and a parent's phone number and name (optional). Used only for placement and follow-up. Deleted on request. Never sold or shared. Students are minors, so contact details come from the parent.</p>
+      <p><strong>Privacy.</strong> We collect the student's first name (optional), school year, answers and time taken, and a parent's email address and name (optional). Used only for placement and follow-up. Deleted on request. Never sold or shared. Students are minors, so contact details come from the parent.</p>
+      <p><strong>No cookies.</strong> This site uses your browser's local storage to save your progress so you can continue later. To improve the test, we may also record how it is used (such as pages opened, answers and buttons tapped) with a random ID, without your name or email address. No advertising trackers.</p>
     </div>
   </div>
 

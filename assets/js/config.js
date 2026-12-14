@@ -12,13 +12,13 @@ window.AXIOM = {
     friends3: 200000        // early-bird only: each, for 3 friends
   },
 
-  PHONES: [ { label: '8966 0011', tel: '+97689660011' }, { label: '6048 1054', tel: '+97660481054' } ],
+  PHONES: [ { label: '8966 0011', tel: '+97689660011' } ],
 
   // TODO(owner): replace with the Axiom Facebook page username, e.g. https://m.me/axiomcentre
   MESSENGER_URL: 'https://m.me/REPLACE_WITH_AXIOM_PAGE_USERNAME',
 
-  // TODO(owner): paste the Google Apps Script web-app URL (see apps-script/README). Empty = leads are kept on the device only.
-  LEAD_ENDPOINT: '',
+  // Google Apps Script web-app URL (see apps-script/README). Empty = the email report form is hidden.
+  LEAD_ENDPOINT: 'https://script.google.com/macros/s/AKfycbwz6CkyLjtj_PokOYisuApKjRpZkFH-K_-Ak3rlsxs2lc2W_QsazG4Vt4MzMRh0hVc3/exec',
 
   ADDRESS: 'БЗД, 26-р хороо, Энканто 1 хотхон, 305-р байр',
 

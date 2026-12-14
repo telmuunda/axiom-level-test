@@ -1,6 +1,6 @@
 # axiom-level-test
 
-Axiom Centre's free, mobile-first maths level check: a parent taps a Facebook link, the student answers 20 questions on a phone, and the parent gets a level band, topic breakdown, recommended class and price, then messages, calls or leaves a number.
+Axiom Centre's free, mobile-first maths level check: a parent taps a Facebook link, the student answers 20 questions on a phone, and the parent gets a level band, topic breakdown, recommended class and price, then messages, calls or leaves an email address to get the report.
 
 - **Intro / landing = Mongolian** (for the parent). **Everything else = English.** The consent line has a short Mongolian translation under it (remove the `.mn-line` span in `index.html` if you want English only).
 - Static site: HTML, CSS, vanilla JS, self-hosted fonts and KaTeX. No build step to run. First load about 200 KB.
@@ -20,12 +20,12 @@ Public repo note: `question-bank/questions.src.json` holds the plain answers. Th
 
 ## Before the link goes into a post (checklist)
 
-1. `assets/js/config.js`: set `MESSENGER_URL` (the Axiom page's m.me link) and `LEAD_ENDPOINT` (see `apps-script/README.md`). Until then, leads queue on the device only.
+1. `assets/js/config.js`: set `MESSENGER_URL` (the Axiom page's m.me link) and `LEAD_ENDPOINT` (see `apps-script/README.md`). Until `LEAD_ENDPOINT` is set, the email report form is hidden.
 2. `apps-script/Code.gs`: set `OWNER_EMAIL`. Run `selfTest`.
 3. Set an absolute `og:image` URL in `index.html` (`https://<you>.github.io/axiom-level-test/assets/img/og.png`) so Facebook previews work.
 4. Native-speaker read of every Mongolian line in `index.html` (intro, notes, resume button, consent translation).
 5. Test the real link from a Facebook post on two Android phones and one iPhone.
-6. Confirm the OpenStax licence (see `CONTENT-LICENSES.md`), and which Mongolian privacy obligations apply to storing a parent's number and a minor's answers.
+6. Confirm the OpenStax licence (see `CONTENT-LICENSES.md`), and which Mongolian privacy obligations apply to storing a parent's email and a minor's answers.
 7. Pilot with 5 to 10 students, then tune the band cut-offs in `config.js`.
 
 ## How it works
@@ -37,8 +37,8 @@ Public repo note: `question-bank/questions.src.json` holds the plain answers. Th
 | Routing | First 6 core questions fixed. Core score 5-6 interleaves harder questions earlier; 0-2 puts all standard questions before stretch (with a "skipping is normal" note). All 20 are always asked, so the 40-point scale is the same for everyone. |
 | Pause and resume | Answers saved to `localStorage` after every question; reload shows a Mongolian "continue" button. Soft timer only, no cut-off; the clock pauses when the tab is hidden. |
 | Scoring | Answer keys are SHA-256 hashes (`data/questions.json`), so no key is readable in the page. Honest limit: with 4 options, a determined student could brute-force a hash. It stops casual peeking, not a coder. |
-| Leads | Phone is validated (+976 8 digits). Honeypot field. Sent to the Apps Script, which writes the Google Sheet and emails the owner. Failed sends are retried from an on-device outbox. |
-| Events | page_view, start, track_chosen, q_answered, completed, phone_left, messenger_tap, call_tap, each tagged with the post's `?c=` tag. No personal data in events. |
+| Leads | Email is validated. Honeypot field. Sent to the Apps Script, which writes the Google Sheet, emails the report to the parent and notifies the owner. Failed sends are retried from an on-device outbox. |
+| Events | page_view, start, track_chosen, q_answered, completed, email_left, messenger_tap, call_tap, each tagged with the post's `?c=` tag. No personal data in events. |
 | Time per question | Recorded for the teacher in the lead row. Never shown to the parent or student. |
 | Messenger button | Copies a ready-made summary message to the clipboard and opens the page chat with a `ref` tag (m.me links cannot pre-fill text). |
 
