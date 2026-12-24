@@ -1,15 +1,13 @@
 /* ===== Axiom level check: the settings you are most likely to change ===== */
 window.AXIOM = {
-  // Price block flips automatically. Last day the early-bird price shows (Ulaanbaatar time, UTC+8).
-  EARLY_BIRD_LAST_DAY: '2026-12-22',
-  CLASSES_START_TEXT: '21 December',
+  // Last day the discounted price shows, e.g. '2027-01-31' (Ulaanbaatar time, UTC+8). Empty = no end date.
+  // The report email has its own copy of the price and dates: see the top of apps-script/Code.gs.
+  DISCOUNT_LAST_DAY: '',
+  CLASSES_START_TEXT: '4 January',   // also in index.html (the strip under the hero)
 
   PRICES_MNT: {
-    regular: 300000,        // per student, per course, per month
-    early: 250000,          // until EARLY_BIRD_LAST_DAY
-    twoCourses: 375000,     // early-bird only: one student, two courses, per month
-    friends2: 225000,       // early-bird only: each, for 2 friends
-    friends3: 200000        // early-bird only: each, for 3 friends
+    regular: 250000,        // per student, per course, per month
+    discounted: 200000      // shown with the regular price crossed out
   },
 
   PHONES: [ { label: '8966 0011', tel: '+97689660011' } ],
@@ -20,7 +18,7 @@ window.AXIOM = {
   // Google Apps Script web-app URL (see apps-script/README). Empty = the email report form is hidden.
   LEAD_ENDPOINT: 'https://script.google.com/macros/s/AKfycbwz6CkyLjtj_PokOYisuApKjRpZkFH-K_-Ak3rlsxs2lc2W_QsazG4Vt4MzMRh0hVc3/exec',
 
-  ADDRESS: 'БЗД, 26-р хороо, Энканто 1 хотхон, 305-р байр',
+  ADDRESS: 'ХУД, 26-р хороо, Энканто 1 хотхон, 305-р байр',
 
   // Level cut-offs (points out of 40). Proposed; tune after the pilot.
   BANDS: [

@@ -32,7 +32,8 @@ Public repo note: `question-bank/questions.src.json` holds the plain answers. Th
 
 | Need | Where |
 |---|---|
-| Price block flips on its own | `EARLY_BIRD_LAST_DAY` and `PRICES_MNT` in `assets/js/config.js` (shows early-bird through 22 Dec, regular from 23 Dec, Ulaanbaatar time). Test a date with `?today=2026-12-23`. |
+| Price and discount | `PRICES_MNT` and `DISCOUNT_LAST_DAY` in `assets/js/config.js`. Empty date = the discount has no end date. With a date set, the regular price shows from the next day (Ulaanbaatar time); test with `?today=2027-02-01`. |
+| Price and start date in the report email | `FEE`, `FEE_REGULAR` and `CLASSES_START` at the top of `apps-script/Code.gs`. After a change, publish a new version of the Apps Script (see `apps-script/README.md`). |
 | Level bands and weights | `BANDS`, `TIER_POINTS` in config. 6 core (1 pt), 8 standard (2), 6 stretch (3) = 40. |
 | Routing | First 6 core questions fixed. Core score 5-6 interleaves harder questions earlier; 0-2 puts all standard questions before stretch (with a "skipping is normal" note). All 20 are always asked, so the 40-point scale is the same for everyone. |
 | Pause and resume | Answers saved to `localStorage` after every question; reload shows a Mongolian "continue" button. Soft timer only, no cut-off; the clock pauses when the tab is hidden. |
@@ -57,4 +58,3 @@ Maths is typed as LaTeX between `$...$`. `**bold**` is supported.
 - **CSCA Maths**: 20 original questions in `data/questions-csca.json`. Not covered yet: normal distribution, ellipse/hyperbola/parabola, power and logarithmic functions. Shares the AS/A band cut-offs; pilot before relying on them.
 - **Mongolian-only (PDF) vs English test (this brief)**: followed this brief. Only the intro and the consent translation are Mongolian.
 - **Not built**: the Messenger notification channel (email + Sheet only), F14 second question variants, a human-reviewed native-speaker pass, the pilot.
-- **Price conflict to resolve**: the project context lists the in-person maths course at 450,000 MNT/month; the requirements PDF says 300,000 regular / 250,000 early-bird per course per month. The site uses the PDF. Change `PRICES_MNT` if that is wrong.

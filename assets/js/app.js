@@ -333,19 +333,18 @@
   function monthName(i) { return ['January','February','March','April','May','June','July','August','September','October','November','December'][i]; }
   function mnt(n) { return n.toLocaleString('en-US') + ' MNT'; }
 
-  function earlyActive() {
+  function discountActive() {
+    if (!C.PRICES_MNT.discounted) return false;
+    if (!C.DISCOUNT_LAST_DAY) return true;
     var now = params.get('today') ? new Date(params.get('today') + 'T12:00:00+08:00') : new Date();
-    return now <= new Date(C.EARLY_BIRD_LAST_DAY + 'T23:59:59+08:00');
+    return now <= new Date(C.DISCOUNT_LAST_DAY + 'T23:59:59+08:00');
   }
   function priceHtml() {
-    var P = C.PRICES_MNT, d = C.EARLY_BIRD_LAST_DAY.split('-'), endTxt = parseInt(d[2], 10) + ' ' + monthName(parseInt(d[1], 10) - 1);
-    if (earlyActive()) {
-      return '<p class="p-head">EARLY-BIRD UNTIL ' + endTxt.toUpperCase() + '</p>' +
-        '<p class="p-main">' + mnt(P.early) + '<s>' + mnt(P.regular) + '</s></p><p style="margin:2px 0 0;font-size:.88rem">per student, per course, per month</p>' +
-        '<ul><li>Two courses: ' + mnt(P.twoCourses) + ' per month</li><li>Friends discount: ' + mnt(P.friends2) + ' each for 2 friends, or ' + mnt(P.friends3) + ' each for 3</li></ul>' +
-        '<p class="p-note">Discounts do not combine.</p>';
-    }
-    return '<p class="p-head">FEES</p><p class="p-main">' + mnt(P.regular) + '</p><p style="margin:2px 0 0;font-size:.88rem">per student, per course, per month</p>';
+    var P = C.PRICES_MNT, per = '<p style="margin:2px 0 0;font-size:.88rem">per student, per course, per month</p>';
+    if (!discountActive()) return '<p class="p-head">FEES</p><p class="p-main">' + mnt(P.regular) + '</p>' + per;
+    var d = (C.DISCOUNT_LAST_DAY || '').split('-');
+    var until = d.length === 3 ? ' UNTIL ' + parseInt(d[2], 10) + ' ' + monthName(parseInt(d[1], 10) - 1).toUpperCase() : '';
+    return '<p class="p-head">DISCOUNTED FEE' + until + '</p><p class="p-main">' + mnt(P.discounted) + '<s>' + mnt(P.regular) + '</s></p>' + per;
   }
   function showResult(r) {
     var nm = state.name ? state.name + ': ' : '';

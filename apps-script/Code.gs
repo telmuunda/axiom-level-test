@@ -9,6 +9,9 @@
  * and emails the owner on every lead.
  */
 var OWNER_EMAIL = 'REPLACE_WITH_OWNER_EMAIL';      // instant lead notification goes here; parents' replies too
+// Class facts used in the report email. Keep them the same as assets/js/config.js on the website.
+var CLASSES_START = '4 January';
+var FEE = '200,000 MNT', FEE_REGULAR = '250,000 MNT';
 var MAX_BODY = 8000;                                 // bytes; larger posts are ignored
 var LEAD_LIMIT_PER_MIN = 20;                         // global brake against form spam
 var EVENT_LIMIT_PER_MIN = 300;
@@ -117,10 +120,8 @@ function report_(r) {
     lines.push('- ' + TOPICS[k].name + ': ' + STATES[r.topics[k]]);
     if (r.topics[k] === 'needs') lines.push('  Practise first: ' + TOPICS[k].tip);
   });
-  var early = new Date() <= new Date('2026-12-22T23:59:59+08:00');
-  lines.push('', 'THE CLASS', 'Classes start 21 December. 3 classes a week, 120 minutes each, groups of 6 to 8, in person in Ulaanbaatar.',
-    early ? 'Early-bird fee until 22 December: 250,000 MNT per student, per course, per month (regular 300,000).'
-          : 'Fee: 300,000 MNT per student, per course, per month.',
+  lines.push('', 'THE CLASS', 'Classes start ' + CLASSES_START + '. 3 classes a week, 120 minutes each, groups of 6 to 8, in person in Ulaanbaatar.',
+    'Discounted fee: ' + FEE + ' per student, per course, per month (regular ' + FEE_REGULAR + ').',
     '', 'Questions? Reply to this email or call 8966 0011.', '',
     'This check gives an indication only. 20 questions cannot predict an exam grade.', '',
     'You are getting this because this address was entered at the end of the level check. If that was not you, ignore this email.');
@@ -146,7 +147,6 @@ function reportHtml_(r) {
   function of(state) { return Object.keys(r.topics).filter(function (k) { return r.topics[k] === state; }); }
   var needs = of('needs'), dev = of('developing'), secure = of('secure');
   var focus = needs.concat(dev).slice(0, 3);
-  var early = new Date() <= new Date('2026-12-22T23:59:59+08:00');
 
   function row(inner, bg, pad) {
     return '<tr><td style="background:' + (bg || '#ffffff') + ';padding:' + (pad || '24px 24px 0') + ';font-family:' + BODY_FONT + ';color:' + INK + ';font-size:15px;line-height:1.55">' + inner + '</td></tr>';
@@ -169,9 +169,7 @@ function reportHtml_(r) {
     ? row(heading('ALREADY SECURE') + secure.map(function (k) { return '&#10003; ' + TOPICS[k].name; }).join('<br>'))
     : '';
 
-  var fee = early
-    ? '<strong>Early-bird: 250,000 MNT</strong> until 22 December (regular 300,000), per student, per course, per month.'
-    : '<strong>300,000 MNT</strong> per student, per course, per month.';
+  var fee = '<strong>Discounted fee: ' + FEE + '</strong> (regular ' + FEE_REGULAR + '), per student, per course, per month.';
 
   return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0;background:' + PAPER + '">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + PAPER + '"><tr><td align="center" style="padding:20px 10px">' +
@@ -185,7 +183,7 @@ function reportHtml_(r) {
     row(weakBlock) +
     strongBlock +
     row(heading('HOW WE WOULD START AT AXIOM') + '<div>' + firstWeeks_(r.band, focus, r.track) + '</div>' +
-        '<div style="margin-top:12px">Small groups of 6 to 8, in person in Ulaanbaatar. 3 classes a week, 120 minutes each. Classes start <strong>21 December</strong>.</div>' +
+        '<div style="margin-top:12px">Small groups of 6 to 8, in person in Ulaanbaatar. 3 classes a week, 120 minutes each. Classes start <strong>' + CLASSES_START + '</strong>.</div>' +
         '<div style="margin-top:12px">' + fee + '</div>') +
     row('<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto"><tr><td style="background:' + ORANGE + ';border-radius:10px">' +
         '<a href="tel:+97689660011" style="display:inline-block;padding:15px 28px;font-family:' + BODY_FONT + ';font-weight:700;color:' + INK + ';text-decoration:none">Call us: 8966 0011</a></td></tr></table>' +
