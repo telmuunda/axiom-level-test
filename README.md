@@ -22,7 +22,7 @@ Public repo note: `question-bank/questions.src.json` holds the plain answers. Th
 
 1. `assets/js/config.js`: set `MESSENGER_URL` (the Axiom page's m.me link) and `LEAD_ENDPOINT` (see `apps-script/README.md`). Until `LEAD_ENDPOINT` is set, the email report form is hidden.
 2. `apps-script/Code.gs`: set `OWNER_EMAIL`. Run `selfTest`.
-3. Set an absolute `og:image` URL in `index.html` (`https://<you>.github.io/axiom-level-test/assets/img/og-v2.png`) so Facebook previews work.
+3. Set an absolute `og:image` URL in `index.html` (`https://<you>.github.io/axiom-level-test/assets/img/og-v3.png`) so Facebook previews work.
 4. Native-speaker read of every Mongolian line in `index.html` (intro, notes, resume button, consent translation).
 5. Test the real link from a Facebook post on two Android phones and one iPhone.
 6. Confirm the OpenStax licence (see `CONTENT-LICENSES.md`), and which Mongolian privacy obligations apply to storing a parent's email and a minor's answers.

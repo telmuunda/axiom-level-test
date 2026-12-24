@@ -10,7 +10,7 @@ window.AXIOM = {
     discounted: 200000      // shown with the regular price crossed out
   },
 
-  PHONES: [ { label: '8966 0011', tel: '+97689660011' } ],
+  PHONES: [ { label: '6033 2250', tel: '+97660332250' } ],
 
   // Messenger chat with the Axiom Facebook page (facebook.com/axiomcentre)
   MESSENGER_URL: 'https://m.me/axiomcentre',

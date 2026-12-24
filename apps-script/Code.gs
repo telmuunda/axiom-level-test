@@ -122,7 +122,7 @@ function report_(r) {
   });
   lines.push('', 'THE CLASS', 'Classes start ' + CLASSES_START + '. 3 classes a week, 120 minutes each, groups of 6 to 8, in person in Ulaanbaatar.',
     'Discounted fee: ' + FEE + ' per student, per course, per month (regular ' + FEE_REGULAR + ').',
-    '', 'Questions? Reply to this email or call 8966 0011.', '',
+    '', 'Questions? Reply to this email or call 6033 2250.', '',
     'This check gives an indication only. 20 questions cannot predict an exam grade.', '',
     'You are getting this because this address was entered at the end of the level check. If that was not you, ignore this email.');
   return lines.join('\n');
@@ -186,7 +186,7 @@ function reportHtml_(r) {
         '<div style="margin-top:12px">Small groups of 6 to 8, in person in Ulaanbaatar. 3 classes a week, 120 minutes each. Classes start <strong>' + CLASSES_START + '</strong>.</div>' +
         '<div style="margin-top:12px">' + fee + '</div>') +
     row('<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto"><tr><td style="background:' + ORANGE + ';border-radius:10px">' +
-        '<a href="tel:+97689660011" style="display:inline-block;padding:15px 28px;font-family:' + BODY_FONT + ';font-weight:700;color:' + INK + ';text-decoration:none">Call us: 8966 0011</a></td></tr></table>' +
+        '<a href="tel:+97660332250" style="display:inline-block;padding:15px 28px;font-family:' + BODY_FONT + ';font-weight:700;color:' + INK + ';text-decoration:none">Call us: 6033 2250</a></td></tr></table>' +
         '<div style="text-align:center;font-size:14px;margin-top:10px">or just reply to this email with your questions</div>', '#ffffff', '24px') +
     row('<div style="font-size:12px;color:' + MUTED + '">This check gives an indication only. 20 questions cannot predict an exam grade. ' +
         'You are getting this because this address was entered at the end of the level check. If that was not you, ignore this email.</div>', PAPER, '18px 24px') +
