@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="mn">
+<html lang="mn" data-en-title="c.title">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,80 +21,87 @@
 
 <header class="topbar">
   <a class="brand" href="./" aria-label="Axiom Centre">AXIOM <span>CENTRE</span></a>
-  <a class="topbar-tag" href="./">Үнэгүй тест</a>
+  <div class="topbar-end">
+    <a class="topbar-tag" data-en="c.tag" href="./">Үнэгүй тест</a>
+    <div class="lang" role="group" aria-label="Хэл / Language" hidden>
+      <button type="button" data-set-lang="mn" aria-pressed="true" title="Монгол">MN</button>
+      <button type="button" data-set-lang="en" aria-pressed="false" title="English">EN</button>
+    </div>
+  </div>
 </header>
 
+<!-- Mongolian here; the English text is in assets/js/i18n.js, matched by data-en key -->
 <main id="main">
   <div class="hero">
     <img class="hero-waves" src="assets/img/waves.svg" alt="" width="1200" height="420">
     <div class="hero-text">
-      <h1>Математикийн <em>танхимын</em> хичээл</h1>
-      <p class="lead">AS / A Level болон CSCA математикийг Улаанбаатарт, жижиг бүлгээр заана.</p>
+      <h1 data-en="c.h1">Математикийн <em>танхимын</em> хичээл</h1>
+      <p data-en="c.lead" class="lead">AS / A Level болон CSCA математикийг Улаанбаатарт, жижиг бүлгээр заана.</p>
     </div>
-    <a class="btn btn-primary btn-xl" href="#ask">Үнэ, холбоо барих</a>
+    <a data-en="c.cta" class="btn btn-primary btn-xl" href="#ask">Үнэ, холбоо барих</a>
   </div>
 
-  <ul class="trust" aria-label="Товч мэдээлэл">
-    <li><strong data-start>1-р сарын 4</strong><span>Хичээл эхлэх өдөр</span></li>
-    <li><strong>6–8 сурагч</strong><span>Нэг бүлэгт</span></li>
-    <li><strong>Долоо хоногт 3 удаа</strong><span>120 минутаар</span></li>
+  <ul class="trust" aria-label="Товч мэдээлэл" data-en-label="trust.aria">
+    <li><strong data-start>1-р сарын 4</strong><span data-en="c.t1">Хичээл эхлэх өдөр</span></li>
+    <li data-en="c.t2"><strong>6–8 сурагч</strong><span>Нэг бүлэгт</span></li>
+    <li data-en="c.t3"><strong>Долоо хоногт 3 удаа</strong><span>120 минутаар</span></li>
   </ul>
 
   <div class="panel about">
-    <h2>Бидний тухай</h2>
-    <p>Axiom Centre нь Улаанбаатар хотод AS / A Level болон CSCA математикийн хичээлийг жижиг бүлгээр, танхимаар заадаг сургалтын төв юм. <a href="./">Үнэгүй түвшин тогтоох тест</a> одоогийн түвшинг харуулж, хичээлийг хаанаас эхлэхийг тодорхойлоход тусална.</p>
+    <h2 data-en="c.about.h">Бидний тухай</h2>
+    <p data-en="c.about.p">Axiom Centre нь Улаанбаатар хотод AS / A Level болон CSCA математикийн хичээлийг жижиг бүлгээр, танхимаар заадаг сургалтын төв юм. <a href="./">Үнэгүй түвшин тогтоох тест</a> одоогийн түвшинг харуулж, хичээлийг хаанаас эхлэхийг тодорхойлоход тусална.</p>
 
-    <h2>Юу сурах вэ</h2>
+    <h2 data-en="c.learn.h">Юу сурах вэ</h2>
     <div class="courses">
       <div class="course">
-        <h3>AS / A Level математик</h3>
+        <h3 data-en="c.al.h">AS / A Level математик</h3>
         <p class="course-for">Cambridge 9709</p>
         <ul class="notes">
-          <li><strong>Цэвэр математик 1 ба 3:</strong> алгебр, функц, координатын геометр, тригонометр, цуваа, уламжлал, интеграл</li>
-          <li><strong>Магадлал ба статистик</strong></li>
-          <li><strong>Механик</strong></li>
+          <li data-en="c.al.1"><strong>Цэвэр математик 1 ба 3:</strong> алгебр, функц, координатын геометр, тригонометр, цуваа, уламжлал, интеграл</li>
+          <li data-en="c.al.2"><strong>Магадлал ба статистик</strong></li>
+          <li data-en="c.al.3"><strong>Механик</strong></li>
         </ul>
-        <p class="course-end">Шалгалтын хэв маягийн бодлого бодож дадлагажина.</p>
+        <p data-en="c.al.end" class="course-end">Шалгалтын хэв маягийн бодлого бодож дадлагажина.</p>
       </div>
       <div class="course">
-        <h3>CSCA математик</h3>
-        <p class="course-for">Хятадын их сургуульд элсэгчдэд</p>
+        <h3 data-en="c.cs.h">CSCA математик</h3>
+        <p data-en="c.cs.for" class="course-for">Хятадын их сургуульд элсэгчдэд</p>
         <ul class="notes">
-          <li>Олонлог ба тэнцэтгэл биш</li>
-          <li>Функц, дараалал, уламжлал</li>
-          <li>Геометр ба алгебр</li>
-          <li>Магадлал ба статистик</li>
+          <li data-en="c.cs.1">Олонлог ба тэнцэтгэл биш</li>
+          <li data-en="c.cs.2">Функц, дараалал, уламжлал</li>
+          <li data-en="c.cs.3">Геометр ба алгебр</li>
+          <li data-en="c.cs.4">Магадлал ба статистик</li>
         </ul>
-        <p class="course-end">Цагтай дадлага хийж, шалгалтын стратеги эзэмшинэ.</p>
+        <p data-en="c.cs.end" class="course-end">Цагтай дадлага хийж, шалгалтын стратеги эзэмшинэ.</p>
       </div>
     </div>
 
-    <h2>Хичээлийн бүтэц</h2>
+    <h2 data-en="c.str.h">Хичээлийн бүтэц</h2>
     <ul class="facts">
-      <li>Долоо хоногт <strong>3 удаа</strong>, <strong>120 минут</strong></li>
-      <li>Нэг бүлэгт <strong>6–8 сурагч</strong></li>
-      <li><strong>Танхимаар</strong>, Улаанбаатар хотод</li>
-      <li>Эхний долоо хоногуудад сул сэдвүүдээ нөхөж, дараа нь шалгалтын түвшний бодлого руу шилжинэ</li>
+      <li data-en="c.str.1">Долоо хоногт <strong>3 удаа</strong>, <strong>120 минут</strong></li>
+      <li data-en="c.str.2">Нэг бүлэгт <strong>6–8 сурагч</strong></li>
+      <li data-en="c.str.3"><strong>Танхимаар</strong>, Улаанбаатар хотод</li>
+      <li data-en="c.str.4">Эхний долоо хоногуудад сул сэдвүүдээ нөхөж, дараа нь шалгалтын түвшний бодлого руу шилжинэ</li>
     </ul>
 
-    <h2>Давуу тал</h2>
+    <h2 data-en="c.adv.h">Давуу тал</h2>
     <ul class="notes">
-      <li><strong>Жижиг бүлэг.</strong> Багш сурагч бүртэй ажиллах боломжтой.</li>
-      <li><strong>Түвшнээс нь эхэлнэ.</strong> Тестийн үр дүнд үндэслэн эхлэх сэдвээ сонгоно.</li>
-      <li><strong>Багш өөрөө эдгээр шалгалтыг өгсөн.</strong> CSCA математик 95, A Level математик A, SAT математик 800. Эдгээр нь багшийн өөрийн дүн бөгөөд сурагчийн дүнг амлахгүй.</li>
+      <li data-en="c.adv.1"><strong>Жижиг бүлэг.</strong> Багш сурагч бүртэй ажиллах боломжтой.</li>
+      <li data-en="c.adv.2"><strong>Түвшнээс нь эхэлнэ.</strong> Тестийн үр дүнд үндэслэн эхлэх сэдвээ сонгоно.</li>
+      <li data-en="c.adv.3"><strong>Багш өөрөө эдгээр шалгалтыг өгсөн.</strong> CSCA математик 95, A Level математик A, SAT математик 800. Эдгээр нь багшийн өөрийн дүн бөгөөд сурагчийн дүнг амлахгүй.</li>
     </ul>
   </div>
 
   <section class="ask" id="ask" aria-labelledby="askTitle">
-    <h2 id="askTitle">Үнэ, холбоо барих</h2>
+    <h2 data-en="c.ask.h" id="askTitle">Үнэ, холбоо барих</h2>
     <div class="price" id="priceBlock"></div>
     <div class="cta-stack">
-      <button type="button" class="btn btn-primary btn-xl" id="msgBtn">Messenger-ээр асуух</button>
+      <button data-en="c.msg" type="button" class="btn btn-primary btn-xl" id="msgBtn">Messenger-ээр асуух</button>
       <a class="btn btn-dark btn-xl" id="callBtn" href="tel:+97660332250">Залгах: 6033 2250</a>
     </div>
     <p class="hint" id="msgNote" hidden></p>
-    <p><strong>Хаяг:</strong> <span id="address">ХУД, 26-р хороо, Энканто 1 хотхон, 305-р байр</span></p>
-    <p><a class="back-link" href="./">Түвшнээ үнэгүй шалгах</a></p>
+    <p><strong data-en="c.addr">Хаяг:</strong> <span id="address">ХУД, 26-р хороо, Энканто 1 хотхон, 305-р байр</span></p>
+    <p><a data-en="c.back" class="back-link" href="./">Түвшнээ үнэгүй шалгах</a></p>
   </section>
 </main>
 
@@ -102,7 +109,7 @@
   <div class="foot-grid">
     <div>
       <p class="foot-brand">AXIOM <span>CENTRE</span></p>
-      <p>Энэ хуудсыг нээсэн болон товч дарсан тоог нэр, утас, имэйлгүйгээр бүртгэдэг. Күүки, сурталчилгааны хяналт ашигладаггүй.</p>
+      <p data-en="c.foot">Энэ хуудсыг нээсэн болон товч дарсан тоог нэр, утас, имэйлгүйгээр бүртгэдэг. Күүки, сурталчилгааны хяналт ашигладаггүй.</p>
     </div>
   </div>
 </footer>
@@ -110,6 +117,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/course.js" defer></script>
 </body>
 </html>

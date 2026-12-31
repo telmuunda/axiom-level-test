@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="mn">
+<html lang="mn" data-en-title="title">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,49 +21,55 @@
 
 <header class="topbar">
   <a class="brand" href="./" aria-label="Axiom Centre">AXIOM <span>CENTRE</span></a>
-  <span class="topbar-tag" id="topbarTag" lang="en">LEVEL CHECK</span>
+  <div class="topbar-end">
+    <span class="topbar-tag" id="topbarTag" lang="en" hidden></span>
+    <div class="lang" role="group" aria-label="Хэл / Language" hidden>
+      <button type="button" data-set-lang="mn" aria-pressed="true" title="Монгол">MN</button>
+      <button type="button" data-set-lang="en" aria-pressed="false" title="English">EN</button>
+    </div>
+  </div>
 </header>
 
 <main id="main">
 
-<!-- ============ 1. LANDING (Mongolian, for students) ============ -->
-<section id="view-intro" class="view active" lang="mn" aria-labelledby="introTitle">
+<!-- ============ 1. LANDING (for students). Mongolian here; English in assets/js/i18n.js by data-en key ============ -->
+<section id="view-intro" class="view active" lang="mn" data-lang-follows aria-labelledby="introTitle">
   <div class="hero">
     <img class="hero-waves" src="assets/img/waves.svg" alt="" width="1200" height="420">
     <div class="hero-text">
-      <h1 id="introTitle">Түвшингээ <em>20 асуултаар</em> шалгаарай</h1>
-      <p class="lead">Математик, физикийн үнэгүй тест. Аль сэдэв дээр хүчтэй, юуг түрүүлж давтахаа шууд мэдээрэй. Бүртгэл хэрэггүй.</p>
+      <h1 data-en="hero.h1" id="introTitle">Түвшингээ <em>20 асуултаар</em> шалгаарай</h1>
+      <p data-en="hero.lead" class="lead">Математик, физикийн үнэгүй тест. Аль сэдэв дээр хүчтэй, юуг түрүүлж давтахаа шууд мэдээрэй. Бүртгэл хэрэггүй.</p>
       <div id="resumeBox" hidden></div>
     </div>
     <div class="picker">
-      <h2 id="pickTitle">Тестээ сонгоорой</h2>
+      <h2 data-en="pick.title" id="pickTitle">Тестээ сонгоорой</h2>
       <div class="pick-row" role="group" aria-label="AS / A Level">
         <p class="pick-label">AS / A Level</p>
-        <button class="pick maths" data-track="asa" type="button"><strong>Математик</strong><span lang="en">Maths 9709</span></button>
-        <button class="pick physics" data-track="asap" type="button"><strong>Физик</strong><span lang="en">Physics 9702</span></button>
+        <button class="pick maths" data-track="asa" type="button"><strong data-en="maths">Математик</strong><span lang="en" data-en="p.9709">Maths 9709</span></button>
+        <button class="pick physics" data-track="asap" type="button"><strong data-en="physics">Физик</strong><span lang="en" data-en="p.9702">Physics 9702</span></button>
       </div>
       <div class="pick-row" role="group" aria-label="CSCA">
         <p class="pick-label">CSCA</p>
-        <button class="pick maths" data-track="csca" type="button"><strong>Математик</strong><span lang="en">CSCA Maths</span></button>
-        <button class="pick physics" data-track="cscap" type="button"><strong>Физик</strong><span lang="en">CSCA Physics</span></button>
+        <button class="pick maths" data-track="csca" type="button"><strong data-en="maths">Математик</strong><span lang="en">CSCA Maths</span></button>
+        <button class="pick physics" data-track="cscap" type="button"><strong data-en="physics">Физик</strong><span lang="en">CSCA Physics</span></button>
       </div>
-      <p class="hero-note">Cambridge хөтөлбөрөөр сурдаг бол AS / A Level, Хятадын их сургуульд элсэхээр бэлдэж байгаа бол CSCA.</p>
+      <p data-en="pick.note" class="hero-note">Cambridge хөтөлбөрөөр сурдаг бол AS / A Level, Хятадын их сургуульд элсэхээр бэлдэж байгаа бол CSCA.</p>
     </div>
   </div>
 
-  <ul class="trust" aria-label="Товч мэдээлэл">
-    <li><strong>Үнэгүй</strong><span>Бүртгэл, төлбөргүй</span></li>
-    <li><strong>15–20 минут</strong><span>Завсарлаад дараа үргэлжлүүлж болно</span></li>
-    <li><strong>Шууд үр дүн</strong><span>Түвшин, сэдэв бүрээр</span></li>
+  <ul class="trust" aria-label="Товч мэдээлэл" data-en-label="trust.aria">
+    <li data-en="trust.1"><strong>Үнэгүй</strong><span>Бүртгэл, төлбөргүй</span></li>
+    <li data-en="trust.2"><strong>15–20 минут</strong><span>Завсарлаад дараа үргэлжлүүлж болно</span></li>
+    <li data-en="trust.3"><strong>Шууд үр дүн</strong><span>Түвшин, сэдэв бүрээр</span></li>
   </ul>
 
   <div class="panel split">
     <div>
-      <h2>Үр дүнд юу харагдах вэ</h2>
-      <p>Тест дуусмагц түвшин, сэдэв бүрийн байдал, хамгийн түрүүнд давтах сэдвүүд гарч ирнэ. Сул сэдэв бүр дээр юуг дасгалжуулах зөвлөгөөтэй.</p>
+      <h2 data-en="res.h">Үр дүнд юу харагдах вэ</h2>
+      <p data-en="res.p">Тест дуусмагц түвшин, сэдэв бүрийн байдал, хамгийн түрүүнд давтах сэдвүүд гарч ирнэ. Сул сэдэв бүр дээр юуг дасгалжуулах зөвлөгөөтэй.</p>
     </div>
-    <div class="sample" role="img" aria-label="Үр дүнгийн жишээ: Secure түвшин, 26/40 оноо, дөрвөн сэдвийн байдал">
-      <p class="sample-tag">Жишээ үр дүн</p>
+    <div class="sample" role="img" data-en-label="res.aria" aria-label="Үр дүнгийн жишээ: Secure түвшин, 26/40 оноо, дөрвөн сэдвийн байдал">
+      <p data-en="res.tag" class="sample-tag">Жишээ үр дүн</p>
       <div aria-hidden="true" lang="en">
         <p class="sample-level">Secure <span>26 / 40</span></p>
         <ul class="topics">
@@ -79,38 +85,38 @@
 
   <div class="panel split how">
     <div>
-      <h2>Хэрхэн явагдах вэ</h2>
+      <h2 data-en="how.h">Хэрхэн явагдах вэ</h2>
       <ol class="steps">
-        <li><span class="n">1</span><div><strong>Тестээ сонгоорой.</strong> Дөрвөн тестийн аль нь ч үнэгүй.</div></li>
-        <li><span class="n">2</span><div><strong>20 асуултад хариулаарай.</strong> Нэг дэлгэцэд нэг асуулт. Мэдэхгүй бол «<span lang="en">I'm not sure</span>» дээр дарж алгасаарай.</div></li>
-        <li><span class="n">3</span><div><strong>Үр дүнгээ хараарай.</strong> Найзтайгаа хуваалцаад, хэн илүү оноо авахыг үзээрэй.</div></li>
+        <li><span class="n">1</span><div data-en="how.1"><strong>Тестээ сонгоорой.</strong> Дөрвөн тестийн аль нь ч үнэгүй.</div></li>
+        <li><span class="n">2</span><div data-en="how.2"><strong>20 асуултад хариулаарай.</strong> Нэг дэлгэцэд нэг асуулт. Мэдэхгүй бол «<span lang="en">I'm not sure</span>» дээр дарж алгасаарай.</div></li>
+        <li><span class="n">3</span><div data-en="how.3"><strong>Үр дүнгээ хараарай.</strong> Найзтайгаа хуваалцаад, хэн илүү оноо авахыг үзээрэй.</div></li>
       </ol>
     </div>
     <div>
-      <h2>Эхлэхийн өмнө</h2>
+      <h2 data-en="pre.h">Эхлэхийн өмнө</h2>
       <ul class="notes">
-        <li><strong>Асуулт, үр дүн англи хэл дээр.</strong> Шалгалтын нэр томьёотой танилцахад ч тустай.</li>
-        <li><strong>Өөрөө бодоорой.</strong> Тусламжгүй хийвэл үр дүн бодит гарна.</li>
-        <li><strong>Цаас, тооцоолуур ашиглаж болно.</strong> CSCA Физикийн бодлогууд тооцоолуургүй бодоход зориулагдсан.</li>
-        <li><strong>Энэ нь дүнгийн таамаг биш.</strong> 20 асуулт зөвхөн хаанаас эхлэхийг заана.</li>
-        <li><strong>Нууцлал.</strong> Тест өгөхөд имэйл, утас асуухгүй. Тайлангаа имэйлээр авах бол л хаяг үлдээнэ.</li>
+        <li data-en="pre.1"><strong>Асуулт, үр дүн англи хэл дээр.</strong> Шалгалтын нэр томьёотой танилцахад ч тустай.</li>
+        <li data-en="pre.2"><strong>Өөрөө бодоорой.</strong> Тусламжгүй хийвэл үр дүн бодит гарна.</li>
+        <li data-en="pre.3"><strong>Цаас, тооцоолуур ашиглаж болно.</strong> CSCA Физикийн бодлогууд тооцоолуургүй бодоход зориулагдсан.</li>
+        <li data-en="pre.4"><strong>Энэ нь дүнгийн таамаг биш.</strong> 20 асуулт зөвхөн хаанаас эхлэхийг заана.</li>
+        <li data-en="pre.5"><strong>Нууцлал.</strong> Тест өгөхөд имэйл, утас асуухгүй. Тайлангаа имэйлээр авах бол л хаяг үлдээнэ.</li>
       </ul>
     </div>
   </div>
 
   <div class="follow">
     <div class="post" aria-hidden="true">
-      <p>Алдааг олоорой</p>
+      <p data-en="follow.eq">Алдааг олоорой</p>
       <div class="eq"><span class="fr"><i>1</i><i>2</i></span>+<span class="fr"><i>1</i><i>3</i></span>=<span class="fr"><i>2</i><i>5</i></span><b>?</b></div>
     </div>
     <div>
-      <h2>Axiom-ийг дагаарай</h2>
-      <p>Алхам алхмаар тайлбарласан бодлого, «алдааг олоорой» сорил, шалгалтын зөвлөгөө тогтмол нийтэлдэг.</p>
+      <h2 data-en="follow.h">Axiom-ийг дагаарай</h2>
+      <p data-en="follow.p">Алхам алхмаар тайлбарласан бодлого, «алдааг олоорой» сорил, шалгалтын зөвлөгөө тогтмол нийтэлдэг.</p>
       <div class="follow-btns" data-follow></div>
     </div>
   </div>
 
-  <p class="course-line">Улаанбаатарт танхимаар хичээллэх сонирхолтой юу? <a href="course.html" data-ev="course_tap">Хичээлийн мэдээлэл</a></p>
+  <p data-en="course.line" class="course-line">Улаанбаатарт танхимаар хичээллэх сонирхолтой юу? <a href="course.html" data-ev="course_tap">Хичээлийн мэдээлэл</a></p>
 </section>
 
 <!-- ============ 2. TWO QUICK QUESTIONS ============ -->
@@ -181,7 +187,7 @@
   <div class="card share-card">
     <h3>Can your friends beat you?</h3>
     <p>Send them your score and a link to the same test.</p>
-    <p class="share-text" id="shareText" lang="mn"></p>
+    <p class="share-text" id="shareText" lang="mn" data-lang-follows></p>
     <button class="btn btn-primary btn-xl" id="shareBtn" type="button">Share my result</button>
   </div>
 
@@ -198,7 +204,7 @@
       <input id="leadEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="e.g. name@gmail.com" maxlength="100" required>
       <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="consent" id="consentText">By sending this you agree that Axiom Centre may email the report to this address and contact it about this level check. We never sell or share the address, and delete it on request.
-        <span lang="mn" class="mn-line">Имэйл хаягийг зөвхөн тайлан илгээх болон энэ тесттэй холбоотой холбоо барихад ашиглана. Хэнд ч зарахгүй, дамжуулахгүй; хүссэн үедээ устгуулж болно.</span></p>
+        <span lang="mn" class="mn-line" data-mn-only>Имэйл хаягийг зөвхөн тайлан илгээх болон энэ тесттэй холбоотой холбоо барихад ашиглана. Хэнд ч зарахгүй, дамжуулахгүй; хүссэн үедээ устгуулж болно.</span></p>
       <p class="form-error" id="leadError" role="alert" hidden></p>
       <button class="btn btn-dark btn-xl" type="submit" id="leadSubmit">Email me the report</button>
     </form>
@@ -223,7 +229,7 @@
       <p class="foot-brand">AXIOM <span>CENTRE</span></p>
       <p><a href="https://www.facebook.com/axiomcentre" data-ev="follow_tap" data-chosen="facebook">Facebook</a> &nbsp; <a href="https://www.instagram.com/axiomcentre_/" data-ev="follow_tap" data-chosen="instagram">Instagram</a></p>
       <p>Call <a href="tel:+97660332250" data-ev="call_tap">6033 2250</a></p>
-      <p lang="mn"><a href="course.html" data-ev="course_tap">Танхимын хичээлийн мэдээлэл</a></p>
+      <p lang="mn" data-lang-follows><a data-en="foot.course" href="course.html" data-ev="course_tap">Танхимын хичээлийн мэдээлэл</a></p>
     </div>
     <div>
       <p><strong>Privacy.</strong> You can take every test without giving contact details. If you ask for the report by email, we store that email address with your first name (if you gave one), school year, answers and time taken. We use it to send the report and follow up about this level check, never sell or share it, and delete it on request. If you are under 18, please use a parent's email.</p>
@@ -248,6 +254,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/app.js" defer></script>
 </body>
 </html>

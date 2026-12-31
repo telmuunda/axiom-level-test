@@ -11,7 +11,7 @@ Axiom Centre's free, mobile-first maths and physics level checks, made for stude
 
 Each link opens that test directly; add `&c=<post-tag>` to see which post it came from.
 
-- **Landing page and course page = Mongolian. Tests and results = English.** The consent line has a short Mongolian translation under it (remove the `.mn-line` span in `index.html` if you want English only).
+- **Landing page and course page = Mongolian, with an MN / EN toggle. Tests and results = English.** Mongolian text is in the HTML; its English version is in `assets/js/i18n.js`, matched by `data-en` keys (start date and address: `config.js`). Mongolian shows first; the choice is remembered on the device, and `?lang=en` in a link opens the page in English.
 - Static site: HTML, CSS, vanilla JS, self-hosted fonts and KaTeX. No build step to run. First load about 200 KB.
 - Brand taken from the Axiom sample poster: charcoal `#1b1b1b`, paper `#efeeea`, orange `#ff8850`, Bebas Neue + Montserrat, wave-line motif.
 
@@ -47,7 +47,7 @@ Public repo note: `question-bank/questions.src.json` holds the plain answers. Th
 | Sharing and following | The results page shares a link to the same test with `?c=share`. Page links: `FACEBOOK_URL` and `INSTAGRAM_URL` in config. |
 | Level bands and weights | `BANDS`, `TIER_POINTS` in config. 6 core (1 pt), 8 standard (2), 6 stretch (3) = 40. |
 | Routing | First 6 core questions fixed. Core score 5-6 interleaves harder questions earlier; 0-2 puts all standard questions before stretch (with a "skipping is normal" note). All 20 are always asked, so the 40-point scale is the same for everyone. |
-| Pause and resume | Answers saved to `localStorage` after every question; reload shows a Mongolian "continue" button. Soft timer only, no cut-off; the clock pauses when the tab is hidden. |
+| Pause and resume | Answers saved to `localStorage` after every question; reload shows a "continue" button in the page language. Soft timer only, no cut-off; the clock pauses when the tab is hidden. |
 | Scoring | Answer keys are SHA-256 hashes (in `data/`), so no key is readable in the page. Honest limit: with 4 options, a determined student could brute-force a hash. It stops casual peeking, not a coder. |
 | Leads | Email is validated. Honeypot field. Sent to the Apps Script, which writes the Google Sheet, emails the report to that address and notifies the owner. Failed sends are retried from an on-device outbox. |
 | Events | page_view, start, track_chosen, q_answered, completed, email_left, share_tap, follow_tap, course_tap, messenger_tap, call_tap, each tagged with the post's `?c=` tag. No personal data in events. |

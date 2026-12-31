@@ -4,6 +4,8 @@
   var C = window.AXIOM;
   var KEY = 'axiom-lt-v1', OUTBOX = 'axiom-lt-outbox';
   var TEST_LEN = 20;
+  // Page language (assets/js/i18n.js). The tests and results are always in English.
+  function L(mn, en) { return window.AXIOM_LANG && window.AXIOM_LANG.get() === 'en' ? en : mn; }
 
   var TOPICS = {
     quadratics: { name: 'Quadratics', tip: 'Practise turning a word problem into one quadratic, then find its maximum or minimum from the vertex (complete the square).' },
@@ -158,7 +160,8 @@
   function show(name) {
     cur = name;
     VIEWS.forEach(function (v) { var el = $('#view-' + v); el.hidden = v !== name; el.classList.toggle('active', v === name); });
-    $('#topbarTag').textContent = name === 'intro' ? 'LEVEL CHECK' : TRACKS[trackKey()].tag;
+    var intro = name === 'intro', tag = $('#topbarTag'), lang = $('.lang');      // first page: language toggle. Test pages: the test's name.
+    tag.textContent = intro ? '' : TRACKS[trackKey()].tag; tag.hidden = intro; if (lang) lang.hidden = !intro;
     window.scrollTo(0, 0);
     var h = $('#view-' + name + ' h1, #view-' + name + ' h2'); if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} }
   }
@@ -387,8 +390,11 @@
       return '<span class="' + (pts >= b.min && pts < end ? 'on' : '') + '">' + b.label + '</span>';
     }).join('') + '</div>';
   }
-  function shareLink() { return C.SITE_URL + '?t=' + trackKey() + '&c=share'; }
-  function shareText(pts) { return 'Би Axiom-ийн ' + SHARE_NAME[trackKey()] + ' түвшин тогтоох тестэд ' + pts + '/40 оноо авлаа. Өөрөө хэд авахаа шалгаарай:'; }
+  function shareLink() { return C.SITE_URL + '?t=' + trackKey() + '&c=share' + L('', '&lang=en'); }
+  function shareText(pts) {
+    return L('Би Axiom-ийн ' + SHARE_NAME[trackKey()] + ' түвшин тогтоох тестэд ' + pts + '/40 оноо авлаа. Өөрөө хэд авахаа шалгаарай:',
+      'I scored ' + pts + '/40 on Axiom’s ' + TRACKS[trackKey()].short + ' level check. See what you get:');
+  }
 
   function showResult(r) {
     state.band = r.band; state.pts = r.pts;
@@ -475,18 +481,19 @@
   function refreshResume() {
     var box = $('#resumeBox'); box.innerHTML = ''; box.hidden = true;
     if (state.stage !== 'test' && state.stage !== 'result') return;
-    var txt = state.stage === 'result' ? 'Өмнөх үр дүнгээ харах' : 'Тестээ үргэлжлүүлэх (' + (state.idx + 1) + '/20)';
+    var txt = state.stage === 'result' ? L('Өмнөх үр дүнгээ харах', 'See my last result') : L('Тестээ үргэлжлүүлэх', 'Continue my test') + ' (' + (state.idx + 1) + '/20)';
     box.innerHTML = '<button type="button" class="btn btn-resume btn-xl" id="resumeBtn"><span>' + txt + '</span><small lang="en">' + TRACKS[trackKey()].short + '</small></button>';
     box.hidden = false;
     $('#resumeBtn').addEventListener('click', function () {
       pending = null;
       Promise.all([loadBank(), loadKatex()]).then(function () {
         if (state.stage === 'result') showResult(compute()); else { go('test'); startTest(); }
-      }).catch(function () { toast('Тестийг ачаалж чадсангүй. Интернэт холболтоо шалгаад дахин оролдоорой.'); });
+      }).catch(function () { toast(L('Тестийг ачаалж чадсангүй. Интернэт холболтоо шалгаад дахин оролдоорой.', LOAD_FAIL)); });
     });
   }
 
   refreshResume(); flush();
+  if (window.AXIOM_LANG) window.AXIOM_LANG.onChange(refreshResume);
   ev('page_view');
   if (state.stage === 'test' || state.stage === 'result') loadBank().catch(function () {});
   window.addEventListener('load', function () { setTimeout(function () { loadKatex().catch(function () {}); }, 2500); });
