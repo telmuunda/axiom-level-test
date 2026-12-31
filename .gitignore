@@ -4,3 +4,6 @@ __pycache__/
 
 # plain CSCA answers: keep private
 question-bank/csca.src.json
+
+# plain physics answers and the script that computes them: keep private
+question-bank/*physics*

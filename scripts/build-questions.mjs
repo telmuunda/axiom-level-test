@@ -1,14 +1,20 @@
-// Turns question-bank/questions.src.json (plain answers) into data/questions.json
-// (hashed answer keys - the page never contains a readable answer).
-// Run:  node scripts/build-questions.mjs        (AS/A Level)
-//       node scripts/build-questions.mjs csca   (CSCA)
+// Turns the plain-answer files in question-bank/ into the hashed files in data/
+// (the page never contains a readable answer).
+// Run:  node scripts/build-questions.mjs <track>     track = asa | csca | asap | cscap
+//       asa = AS/A Level Maths, csca = CSCA Maths, asap = AS/A Level Physics, cscap = CSCA Physics
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const PEPPER = 'axiom-level-test/v1';           // change to rotate all keys
-const csca = process.argv[2] === 'csca';
-const IN = csca ? 'question-bank/csca.src.json' : 'question-bank/questions.src.json';
-const OUT = csca ? 'data/questions-csca.json' : 'data/questions.json';
+const FILES = {
+  asa:   ['question-bank/questions.src.json',    'data/questions.json'],
+  csca:  ['question-bank/csca.src.json',         'data/questions-csca.json'],
+  asap:  ['question-bank/asa-physics.src.json',  'data/questions-asa-physics.json'],
+  cscap: ['question-bank/csca-physics.src.json', 'data/questions-csca-physics.json'],
+};
+const track = process.argv[2] || 'asa';
+if (!FILES[track]) { console.error(`unknown track "${track}", use: ${Object.keys(FILES).join(', ')}`); process.exit(1); }
+const [IN, OUT] = FILES[track];
 const src = JSON.parse(readFileSync(IN, 'utf8'));
 
 const canonNum = (v) => String(Math.round(Number(v) * 1e6) / 1e6);
